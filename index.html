@@ -1,0 +1,4156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>index</title>
+  <style>
+/* =========================================================
+   HEPTOP — EMERALD GREEN FROSTED GLASS DESIGN SYSTEM
+   Dark & Light Glass Themes, 3-Mode Orientation,
+   Shape-Matched White Click Glow & Swipe Layouts
+========================================================= */
+
+:root {
+  --emerald-1: #16d46b;
+  --emerald-2: #0ea854;
+  --emerald-glow: rgba(22, 212, 107, 0.36);
+  --emerald-grad: linear-gradient(135deg, rgba(22, 212, 107, 0.90), rgba(14, 168, 84, 0.80));
+  --emerald-glass-bg: linear-gradient(135deg, rgba(22, 212, 107, 0.22), rgba(14, 168, 84, 0.12));
+
+  /* Dark Theme Default (Midnight Charcoal + Emerald Frosted Glass) */
+  --bg-base: #111524;
+  --bg-grad: radial-gradient(circle at 85% 15%, rgba(22, 212, 107, 0.24), transparent 48%),
+             radial-gradient(circle at 12% 88%, rgba(14, 168, 84, 0.18), transparent 52%),
+             linear-gradient(160deg, #121626 0%, #0c0f1b 100%);
+  --glass-surface: rgba(24, 30, 48, 0.58);
+  --glass-surface-strong: rgba(20, 26, 42, 0.82);
+  --glass-card-tint: linear-gradient(145deg, rgba(22, 212, 107, 0.15), rgba(255, 255, 255, 0.04));
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --glass-border-emerald: rgba(22, 212, 107, 0.44);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  --text-primary: #f4f7fb;
+  --text-secondary: rgba(235, 242, 252, 0.66);
+  --input-bg: rgba(255, 255, 255, 0.08);
+  --shadow-glass: 0 12px 32px rgba(0, 0, 0, 0.38);
+  --blur-amt: blur(22px) saturate(165%);
+}
+
+/* Light Theme (Silky White + Emerald Green Frosted Glass) */
+html[data-theme="light"] {
+  --bg-base: #f2f7f4;
+  --bg-grad: radial-gradient(circle at 88% 12%, rgba(22, 212, 107, 0.22), transparent 50%),
+             radial-gradient(circle at 10% 85%, rgba(14, 168, 84, 0.16), transparent 52%),
+             linear-gradient(160deg, #ffffff 0%, #eaf4ee 100%);
+  --glass-surface: rgba(255, 255, 255, 0.70);
+  --glass-surface-strong: rgba(255, 255, 255, 0.88);
+  --glass-card-tint: linear-gradient(145deg, rgba(22, 212, 107, 0.16), rgba(255, 255, 255, 0.68));
+  --glass-border: rgba(14, 168, 84, 0.22);
+  --glass-border-emerald: rgba(14, 168, 84, 0.48);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --text-primary: #0f1c16;
+  --text-secondary: rgba(15, 28, 22, 0.64);
+  --input-bg: rgba(255, 255, 255, 0.74);
+  --shadow-glass: 0 10px 28px rgba(14, 80, 45, 0.10);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+html, body {
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  user-select: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================================
+   APP SHELL & 3-MODE ORIENTATION SYSTEM
+========================================================= */
+.app-shell {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  background: var(--bg-grad);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: background 0.35s ease, color 0.3s ease;
+}
+
+html[data-orientation="portrait"] .app-shell {
+  max-width: 480px;
+  margin: 0 auto;
+  border-left: 1px solid var(--glass-border);
+  border-right: 1px solid var(--glass-border);
+}
+
+@media (orientation: portrait) {
+  html[data-orientation="landscape"] .app-shell {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 100dvh;
+    height: 100vw;
+    transform: translate(-50%, -50%) rotate(90deg);
+    transform-origin: center center;
+  }
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(65px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+}
+.orb-1 {
+  width: 260px;
+  height: 260px;
+  top: -70px;
+  right: -60px;
+  background: linear-gradient(135deg, #16d46b, #0ea854);
+}
+.orb-2 {
+  width: 220px;
+  height: 220px;
+  bottom: 70px;
+  left: -70px;
+  background: linear-gradient(135deg, #0ea854, #10b981);
+}
+.orb-3 {
+  width: 180px;
+  height: 180px;
+  top: 42%;
+  left: 38%;
+  background: rgba(22, 212, 107, 0.25);
+}
+
+/* =========================================================
+   SHAPE-MATCHED WHITE CLICK GLOW (.glow-btn)
+   No overflow: hidden so outer white light glow shines cleanly
+   along the exact border-radius of pill, circle, or card.
+========================================================= */
+.glow-btn {
+  position: relative;
+  border-radius: inherit;
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.22s ease,
+              filter 0.18s ease;
+  cursor: pointer;
+}
+
+.glow-btn:active,
+.glow-btn.is-glowing {
+  transform: scale(0.965);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.85),
+              0 0 34px rgba(255, 255, 255, 0.42),
+              inset 0 0 12px rgba(255, 255, 255, 0.55) !important;
+}
+
+/* =========================================================
+   UNIVERSAL FROSTED GLASS SURFACES & BUTTONS
+========================================================= */
+.glass-header,
+.glass-nav,
+.glass-bar,
+.glass-dock {
+  position: relative;
+  z-index: 10;
+  background: var(--glass-surface);
+  backdrop-filter: var(--blur-amt);
+  -webkit-backdrop-filter: var(--blur-amt);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight);
+}
+
+.glass-panel {
+  background: var(--glass-card-tint);
+  backdrop-filter: var(--blur-amt);
+  -webkit-backdrop-filter: var(--blur-amt);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass), var(--glass-highlight);
+  border-radius: 22px;
+}
+
+.glass-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border-emerald);
+  background: var(--emerald-glass-bg);
+  backdrop-filter: var(--blur-amt);
+  -webkit-backdrop-filter: var(--blur-amt);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--glass-highlight);
+}
+.glass-icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.glass-icon-xs {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--emerald-glass-bg);
+  backdrop-filter: var(--blur-amt);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+.glass-icon-xs svg {
+  width: 15px;
+  height: 15px;
+}
+
+.emerald-pill-btn {
+  width: 100%;
+  height: 48px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  background: var(--emerald-grad);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  box-shadow: 0 8px 22px var(--emerald-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.emerald-pill-btn.sm {
+  height: 38px;
+  font-size: 13px;
+  padding: 0 18px;
+}
+
+.glass-pill-btn {
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border-emerald);
+  background: var(--emerald-glass-bg);
+  backdrop-filter: var(--blur-amt);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0 16px;
+}
+.glass-pill-btn.sm {
+  height: 38px;
+}
+
+.glass-pill-xs {
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border-emerald);
+  background: var(--emerald-glass-bg);
+  backdrop-filter: blur(14px);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0 12px;
+}
+
+.emerald-export-btn {
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: var(--emerald-grad);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 0 16px;
+  box-shadow: 0 4px 14px var(--emerald-glow);
+}
+
+/* =========================================================
+   TOP BAR & BRANDING
+========================================================= */
+.top-bar {
+  height: 56px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.brand-cluster {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo-h {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--emerald-grad);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px var(--emerald-glow);
+}
+.brand-logo-h svg {
+  width: 20px;
+  height: 20px;
+}
+.brand-logo-h.lg {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+}
+
+.brand-title {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* =========================================================
+   APP VIEWS & HOME WORKSPACE
+========================================================= */
+.app-view {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+.app-view.active {
+  display: flex;
+}
+
+.home-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 16px 86px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hero-cards-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 12px;
+}
+
+.hero-emerald-card {
+  position: relative;
+  border-radius: 22px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: linear-gradient(135deg, rgba(22, 212, 107, 0.86), rgba(14, 168, 84, 0.72));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 118px;
+  text-align: left;
+  box-shadow: 0 12px 26px var(--emerald-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.hero-emerald-card.secondary {
+  background: linear-gradient(145deg, rgba(22, 212, 107, 0.28), rgba(14, 168, 84, 0.16));
+  border: 1px solid var(--glass-border-emerald);
+  color: var(--text-primary);
+}
+
+.hero-card-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-card-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.hero-card-text h2 {
+  font-size: 16px;
+  font-weight: 800;
+  margin-top: 10px;
+}
+.hero-card-text span {
+  font-size: 11.5px;
+  opacity: 0.85;
+}
+
+.hero-plus {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font-size: 22px;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.quick-tools-box {
+  padding: 14px;
+}
+
+.section-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.section-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.page-dots {
+  display: flex;
+  gap: 5px;
+}
+.page-dots .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--text-secondary);
+  opacity: 0.4;
+  transition: all 0.25s ease;
+}
+.page-dots .dot.active {
+  width: 16px;
+  background: var(--emerald-1);
+  opacity: 1;
+}
+
+.swipe-viewport {
+  width: 100%;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.swipe-track {
+  display: flex;
+  width: 100%;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.swipe-page {
+  min-width: 100%;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.tools-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.tool-tile {
+  border-radius: 16px;
+  border: 1px solid var(--glass-border-emerald);
+  background: var(--emerald-glass-bg);
+  backdrop-filter: blur(14px);
+  padding: 10px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-primary);
+}
+.tool-tile .tile-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: rgba(22, 212, 107, 0.18);
+  color: var(--emerald-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tool-tile svg {
+  width: 18px;
+  height: 18px;
+}
+.tool-tile span {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.pill-tabs-mini {
+  display: flex;
+  gap: 6px;
+}
+.mini-tab {
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--input-bg);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+}
+.mini-tab.active {
+  background: var(--emerald-grad);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.drafts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.draft-card {
+  border-radius: 16px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-card-tint);
+  backdrop-filter: blur(16px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.draft-thumb {
+  height: 88px;
+  background: linear-gradient(135deg, rgba(22, 212, 107, 0.28), rgba(14, 168, 84, 0.12));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--emerald-1);
+}
+.draft-meta {
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.draft-meta span {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* =========================================================
+   TEMPLATES VIEW
+========================================================= */
+.search-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border-emerald);
+  background: var(--input-bg);
+  width: 170px;
+}
+.search-pill svg {
+  width: 14px;
+  height: 14px;
+  color: var(--emerald-1);
+}
+.search-pill input {
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 12px;
+  width: 100%;
+  outline: none;
+}
+
+.category-strip {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex-shrink: 0;
+}
+.category-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.cat-pill {
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-surface);
+  backdrop-filter: blur(12px);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  white-space: nowrap;
+}
+.cat-pill.active {
+  background: var(--emerald-grad);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.templates-grid {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 16px 86px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.tpl-card {
+  border-radius: 18px;
+  border: 1px solid var(--glass-border-emerald);
+  background: var(--glass-card-tint);
+  backdrop-filter: blur(16px);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 145px;
+}
+.tpl-preview-box {
+  height: 76px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(22, 212, 107, 0.32), rgba(14, 168, 84, 0.14));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+.tpl-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+.tpl-footer span {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   LOGIN & SIGNUP SCREEN (EMERALD DIAGONAL FROSTED GLASS)
+========================================================= */
+.auth-glass-wrapper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 16px 76px;
+  overflow-y: auto;
+}
+
+.auth-glass-card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 390px;
+  border-radius: 28px;
+  padding: 24px 22px;
+  background: var(--glass-surface-strong);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid var(--glass-border-emerald);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.38), var(--glass-highlight);
+}
+
+.auth-card-diagonal {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(22, 212, 107, 0.34) 0%, rgba(14, 168, 84, 0.14) 48%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.auth-glass-card > *:not(.auth-card-diagonal) {
+  position: relative;
+  z-index: 1;
+}
+
+.auth-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.auth-brand-name {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.auth-form {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+.auth-form.active {
+  display: flex;
+}
+
+.auth-sub {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: -8px;
+}
+
+.auth-heading {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.glass-pill-field {
+  height: 44px;
+  border-radius: 999px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--input-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.glass-pill-field:focus-within {
+  border-color: var(--emerald-1);
+  box-shadow: 0 0 0 3px rgba(22, 212, 107, 0.18);
+}
+.glass-pill-field svg {
+  width: 16px;
+  height: 16px;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+.glass-pill-field input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 13px;
+  outline: none;
+}
+
+.field-valid-check {
+  color: var(--emerald-1);
+  font-size: 13px;
+  font-weight: 800;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.field-valid-check.visible {
+  opacity: 1;
+}
+
+.eye-toggle-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.eye-toggle-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.auth-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+}
+
+.emerald-check-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.emerald-check-label input {
+  display: none;
+}
+.custom-checkbox {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  background: var(--emerald-grad);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.emerald-check-label input:not(:checked) + .custom-checkbox {
+  background: var(--input-bg);
+  color: transparent;
+  border: 1px solid var(--glass-border);
+}
+
+.text-link-btn,
+.emerald-link-btn {
+  border: none;
+  background: transparent;
+  color: var(--emerald-1);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--glass-border);
+}
+
+.oauth-circle-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.oauth-circle-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border-emerald);
+  background: var(--glass-surface);
+  backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.oauth-circle-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.auth-switch-text {
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.guest-pill-btn {
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border-emerald);
+  background: var(--emerald-glass-bg);
+  color: var(--emerald-1);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   PROFILE DASHBOARD
+========================================================= */
+.profile-dashboard {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.profile-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 16px 86px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.profile-hero-card {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.profile-avatar-ring {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--emerald-grad);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 800;
+  color: #fff;
+  overflow: hidden;
+  cursor: pointer;
+}
+.profile-avatar-ring img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-bio {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.provider-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--emerald-glass-bg);
+  border: 1px solid var(--glass-border-emerald);
+  color: var(--emerald-1);
+}
+
+.profile-stats-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 8px 0;
+}
+.stat-box strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+}
+.stat-box span {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.profile-btn-row {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+.profile-btn-row button {
+  flex: 1;
+}
+
+.profile-tabs-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.ptab {
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-surface);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+.ptab.active {
+  background: var(--emerald-grad);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.feed-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+/* =========================================================
+   BOTTOM NAVIGATION BAR
+========================================================= */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 62px;
+  border-top: 1px solid var(--glass-border);
+  border-bottom: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 4px 12px;
+  z-index: 30;
+}
+
+.nav-item {
+  border: none;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.nav-item svg {
+  width: 20px;
+  height: 20px;
+}
+.nav-item.active {
+  color: var(--emerald-1);
+  background: var(--emerald-glass-bg);
+}
+
+/* =========================================================
+   FULL-FEATURED EDITOR WORKSPACE
+========================================================= */
+.editor-workspace {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--bg-grad);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.editor-top-bar {
+  height: 48px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.editor-top-center,
+.editor-top-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.editor-stage-area {
+  position: relative;
+  flex: 1;
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  overflow: hidden;
+}
+
+.canvas-stage-wrapper {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #07090f;
+  border: 1px solid var(--glass-border-emerald);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+#studio-canvas,
+.overlay-draw-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.overlay-draw-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.overlay-draw-canvas.drawing-active {
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.snap-guide {
+  position: absolute;
+  background: var(--emerald-1);
+  box-shadow: 0 0 8px var(--emerald-1);
+  pointer-events: none;
+}
+.snap-guide.horizontal {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+}
+.snap-guide.vertical {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+}
+
+.glass-floating-pad {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--glass-surface-strong);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border-emerald);
+  z-index: 15;
+}
+.pad-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--emerald-glass-bg);
+  color: var(--text-primary);
+  font-size: 13px;
+}
+.pad-btn.active,
+.pad-btn.close {
+  background: var(--emerald-grad);
+  color: #fff;
+}
+.pad-color {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+}
+.pad-slider {
+  width: 54px;
+  accent-color: var(--emerald-1);
+}
+
+.landscape-side-rail {
+  display: none;
+}
+
+@media (orientation: landscape) {
+  html:not([data-orientation="portrait"]) .landscape-side-rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 10px;
+  }
+  html:not([data-orientation="portrait"]) .timeline-container {
+    height: 112px;
+  }
+}
+
+html[data-orientation="landscape"] .landscape-side-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 10px;
+}
+
+.radial-wheel {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.radial-btn {
+  position: absolute;
+  border: 1px solid var(--glass-border-emerald);
+  background: var(--emerald-glass-bg);
+  color: var(--text-primary);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 999px;
+}
+.radial-btn.top { top: 8px; }
+.radial-btn.bottom { bottom: 8px; }
+.radial-btn.left { left: 6px; }
+.radial-btn.right { right: 6px; }
+
+.radial-center-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: var(--emerald-grad);
+  color: #fff;
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.transport-bar {
+  height: 42px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--glass-border);
+  flex-shrink: 0;
+}
+.transport-left,
+.transport-center,
+.transport-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.timecode-pill {
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--emerald-1);
+}
+
+.emerald-play-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: var(--emerald-grad);
+  color: #fff;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px var(--emerald-glow);
+}
+
+.timeline-container {
+  position: relative;
+  height: 152px;
+  margin: 4px 8px;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.timeline-ruler {
+  height: 20px;
+  border-bottom: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  padding-left: 44px;
+  font-size: 9.5px;
+  color: var(--text-secondary);
+  gap: 28px;
+}
+
+.timeline-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 48px;
+  width: 2px;
+  z-index: 12;
+  pointer-events: none;
+}
+.playhead-cap {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--emerald-1);
+  margin-left: -4px;
+  box-shadow: 0 0 8px var(--emerald-1);
+}
+.playhead-line {
+  width: 2px;
+  height: 100%;
+  background: var(--emerald-1);
+}
+
+.timeline-tracks-scroll {
+  flex: 1;
+  overflow: auto;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.track-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+}
+
+.track-mute-btn,
+.track-tag {
+  width: 32px;
+  height: 24px;
+  border-radius: 8px;
+  border: 1px solid var(--glass-border);
+  background: var(--input-bg);
+  color: var(--text-secondary);
+  font-size: 9.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.track-mute-btn.muted {
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+.track-clips {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 26px;
+}
+
+.clip-block {
+  height: 26px;
+  min-width: 72px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--emerald-glass-bg);
+  border: 1px solid var(--glass-border-emerald);
+  color: var(--text-primary);
+  font-size: 10.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.clip-block.selected {
+  background: var(--emerald-grad);
+  color: #fff;
+  border-color: #fff;
+}
+
+.add-clip-plus {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 1px solid var(--glass-border-emerald);
+  background: var(--emerald-grad);
+  color: #fff;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.bottom-dock {
+  padding: 6px 8px;
+  border-top: 1px solid var(--glass-border);
+  border-bottom: none;
+  flex-shrink: 0;
+}
+
+.dock-tools-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.dock-tools-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.bottom-dock.double-row .dock-tools-scroll {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  max-height: 108px;
+  overflow-y: auto;
+}
+
+.dock-tool-btn {
+  min-width: 58px;
+  padding: 6px 4px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: var(--emerald-glass-bg);
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.dock-tool-btn span {
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tool-drawer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--glass-surface-strong);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border-top: 1px solid var(--glass-border-emerald);
+  border-radius: 22px 22px 0 0;
+  padding: 12px 14px 16px;
+  z-index: 25;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.drawer-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--emerald-1);
+}
+
+.drawer-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.dtab-btn {
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--input-bg);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+.dtab-btn.active {
+  background: var(--emerald-grad);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.emerald-done-xs {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: var(--emerald-grad);
+  color: #fff;
+  font-weight: 800;
+}
+
+.drawer-body {
+  max-height: 170px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  touch-action: pan-y;
+}
+
+.chip-grid {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.fx-chip {
+  min-width: 68px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border-emerald);
+  background: var(--emerald-glass-bg);
+  color: var(--text-primary);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+.fx-chip.active {
+  background: var(--emerald-grad);
+  color: #fff;
+}
+
+/* =========================================================
+   MODALS, SLIDERS, SWITCHES & TOAST
+========================================================= */
+.glass-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(6, 10, 18, 0.58);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.glass-modal-card {
+  width: 100%;
+  max-width: 380px;
+  border-radius: 26px;
+  padding: 20px;
+  background: var(--glass-surface-strong);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--glass-border-emerald);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45), var(--glass-highlight);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.glass-modal-card.lg {
+  max-height: 82dvh;
+}
+
+.modal-header,
+.oauth-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-scroll {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-right: 2px;
+}
+
+.modal-sub {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.oauth-provider-pill,
+.emerald-tag {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--emerald-grad);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.oauth-account-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.oauth-acc-item {
+  padding: 10px 12px;
+  border-radius: 16px;
+  border: 1px solid var(--glass-border-emerald);
+  background: var(--emerald-glass-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  cursor: pointer;
+}
+.oauth-acc-item.selected {
+  background: var(--emerald-grad);
+  color: #fff;
+}
+
+.modal-btn-row,
+.share-row {
+  display: flex;
+  gap: 10px;
+}
+.modal-btn-row button,
+.share-row button {
+  flex: 1;
+}
+
+.setting-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.setting-label {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.segmented-glass {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--input-bg);
+  border: 1px solid var(--glass-border);
+}
+.seg-btn {
+  height: 32px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.seg-btn.active {
+  background: var(--emerald-grad);
+  color: #fff;
+}
+
+.glass-select,
+.glass-textarea {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border-emerald);
+  background: var(--input-bg);
+  color: var(--text-primary);
+  padding: 10px 12px;
+  font-size: 12.5px;
+  outline: none;
+}
+
+.setting-row-toggle,
+.setting-row-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.setting-row-action small {
+  display: block;
+  font-size: 11px;
+  color: var(--emerald-1);
+}
+
+.emerald-switch {
+  appearance: none;
+  width: 42px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--input-bg);
+  border: 1px solid var(--glass-border);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.emerald-switch::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s ease;
+}
+.emerald-switch:checked {
+  background: var(--emerald-grad);
+}
+.emerald-switch:checked::before {
+  transform: translateX(18px);
+}
+
+.emerald-range {
+  width: 100%;
+  accent-color: var(--emerald-1);
+}
+
+.progress-ring-box {
+  width: 92px;
+  height: 92px;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: 4px solid var(--emerald-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--emerald-1);
+}
+
+.done-check-badge {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--emerald-grad);
+  color: #fff;
+  font-size: 26px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.glass-toast {
+  position: fixed;
+  bottom: 78px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 120;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--glass-surface-strong);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border-emerald);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+  </style>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-orientation="auto" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Heptop</title>
+</head>
+<body>
+  <div id="heptop-app" class="app-shell">
+    <!-- Ambient Emerald Glass Orbs -->
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+
+    <!-- Hidden Native Media Inputs & Video Engine Elements -->
+    <input type="file" id="file-video-input" accept="video/*,image/*" multiple hidden />
+    <input type="file" id="file-photo-input" accept="image/*" multiple hidden />
+    <input type="file" id="file-audio-input" accept="audio/*" hidden />
+    <input type="file" id="file-overlay-input" accept="video/*,image/*" hidden />
+    <input type="file" id="file-avatar-input" accept="image/*" hidden />
+    <video id="hidden-main-video" playsinline muted crossorigin="anonymous" hidden></video>
+    <video id="hidden-pip-video" playsinline muted crossorigin="anonymous" hidden></video>
+    <audio id="hidden-audio-player" hidden></audio>
+
+    <!-- =========================================================
+         VIEW 1: HOME WORKSPACE
+    ========================================================== -->
+    <section id="view-home" class="app-view active">
+      <header class="glass-header top-bar">
+        <div class="brand-cluster">
+          <div class="brand-logo-h">
+            <svg viewBox="0 0 36 36" fill="none">
+              <path d="M8 6V30M28 6V30M8 18H28" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <span class="brand-title">Heptop</span>
+        </div>
+        <div class="header-actions">
+          <button class="glass-icon-btn glow-btn" id="btn-open-cloud" title="Cloud">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          </button>
+          <button class="glass-icon-btn glow-btn" id="btn-open-trash" title="Trash">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14"/></svg>
+          </button>
+          <button class="glass-icon-btn glow-btn" id="btn-open-settings" title="Settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="home-scroll">
+        <!-- Hero Primary Action Cards -->
+        <div class="hero-cards-grid">
+          <button class="hero-emerald-card glow-btn" id="btn-new-video">
+            <div class="hero-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="15" height="16" rx="3"/><path d="m17 10 5-3v10l-5-3"/></svg>
+            </div>
+            <div class="hero-card-text">
+              <h2 data-i18n="new_video">New Video</h2>
+              <span data-i18n="multi_track">Multi-Track</span>
+            </div>
+            <span class="hero-plus">+</span>
+          </button>
+
+          <button class="hero-emerald-card secondary glow-btn" id="btn-new-photo">
+            <div class="hero-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            </div>
+            <div class="hero-card-text">
+              <h2 data-i18n="photo_edit">Photo</h2>
+              <span data-i18n="retouch_fx">Retouch &amp; FX</span>
+            </div>
+            <span class="hero-plus">+</span>
+          </button>
+        </div>
+
+        <!-- Swipeable Quick Tools Pages -->
+        <div class="glass-panel quick-tools-box">
+          <div class="section-row">
+            <span class="section-label" data-i18n="quick_tools">Quick Tools</span>
+            <div class="page-dots" id="quick-tools-dots">
+              <span class="dot active" data-page="0"></span>
+              <span class="dot" data-page="1"></span>
+            </div>
+          </div>
+          <div class="swipe-viewport" id="quick-tools-swipe">
+            <div class="swipe-track" id="quick-tools-track">
+              <!-- Page 1 -->
+              <div class="swipe-page tools-grid-4">
+                <button class="tool-tile glow-btn" data-quick="cutout">
+                  <div class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></div>
+                  <span data-i18n="cutout">Cutout</span>
+                </button>
+                <button class="tool-tile glow-btn" data-quick="retouch">
+                  <div class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 1.9 5.8L20 10.7l-5 3.6 1.9 5.7L12 16.4 7.1 20l1.9-5.7-5-3.6 6.1-1.9Z"/></svg></div>
+                  <span data-i18n="retouch">Retouch</span>
+                </button>
+                <button class="tool-tile glow-btn" data-quick="teleprompter">
+                  <div class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 9h10M7 13h6M12 18v3"/></svg></div>
+                  <span data-i18n="prompter">Prompter</span>
+                </button>
+                <button class="tool-tile glow-btn" data-quick="collage">
+                  <div class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="18" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg></div>
+                  <span data-i18n="collage">Collage</span>
+                </button>
+              </div>
+              <!-- Page 2 -->
+              <div class="swipe-page tools-grid-4">
+                <button class="tool-tile glow-btn" data-quick="camera">
+                  <div class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+                  <span data-i18n="camera">Camera</span>
+                </button>
+                <button class="tool-tile glow-btn" data-quick="captions">
+                  <div class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 12h4m4 0h4M6 15h8"/></svg></div>
+                  <span data-i18n="captions">Captions</span>
+                </button>
+                <button class="tool-tile glow-btn" data-quick="compress">
+                  <div class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></div>
+                  <span data-i18n="compress">Compress</span>
+                </button>
+                <button class="tool-tile glow-btn" data-quick="audio_extract">
+                  <div class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+                  <span data-i18n="extract">Extract</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Local Drafts Section (Swipeable Pages) -->
+        <div class="drafts-section">
+          <div class="section-row">
+            <span class="section-label" data-i18n="drafts">Drafts</span>
+            <div class="pill-tabs-mini" id="draft-filter-tabs">
+              <button class="mini-tab active glow-btn" data-draft-filter="all" data-i18n="all">All</button>
+              <button class="mini-tab glow-btn" data-draft-filter="video" data-i18n="video">Video</button>
+              <button class="mini-tab glow-btn" data-draft-filter="photo" data-i18n="photo">Photo</button>
+            </div>
+          </div>
+          <div id="drafts-list" class="drafts-grid"></div>
+        </div>
+      </main>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: TEMPLATES & MATERIAL LIBRARY
+    ========================================================== -->
+    <section id="view-templates" class="app-view">
+      <header class="glass-header top-bar">
+        <span class="brand-title" data-i18n="templates">Templates</span>
+        <div class="search-pill glass-input-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="template-search" placeholder="Search..." data-i18n-placeholder="search" />
+        </div>
+      </header>
+      <div class="category-strip swipe-strip" id="template-cat-strip">
+        <button class="cat-pill active glow-btn" data-tcat="all" data-i18n="all">All</button>
+        <button class="cat-pill glow-btn" data-tcat="reels" data-i18n="reels">Reels</button>
+        <button class="cat-pill glow-btn" data-tcat="vlog" data-i18n="vlog">Vlog</button>
+        <button class="cat-pill glow-btn" data-tcat="gaming" data-i18n="gaming">Gaming</button>
+        <button class="cat-pill glow-btn" data-tcat="cinematic" data-i18n="cinematic">Cinematic</button>
+        <button class="cat-pill glow-btn" data-tcat="beat" data-i18n="beat">Beat Sync</button>
+      </div>
+      <div class="templates-grid" id="templates-grid"></div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 3: SOCIAL CREATOR PROFILE & AUTH GATE
+    ========================================================== -->
+    <section id="view-profile" class="app-view">
+      <!-- Auth Gate (Optional; Guest Login always available) -->
+      <div id="auth-gate-screen" class="auth-glass-wrapper">
+        <div class="auth-glass-card">
+          <!-- Diagonal Emerald Glass Accent Inside Card -->
+          <div class="auth-card-diagonal"></div>
+
+          <div class="auth-top-row">
+            <div class="brand-logo-h lg">
+              <svg viewBox="0 0 36 36" fill="none">
+                <path d="M8 6V30M28 6V30M8 18H28" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <span class="auth-brand-name">Heptop</span>
+          </div>
+
+          <!-- LOGIN FORM -->
+          <form id="form-login" class="auth-form active">
+            <p class="auth-sub" data-i18n="hi_there">Hi, There</p>
+            <h1 class="auth-heading" data-i18n="welcome_back">Welcome Back</h1>
+
+            <div class="glass-pill-field">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg>
+              <input type="text" id="login-identifier" placeholder="Email or Phone" required />
+              <span class="field-valid-check" id="login-id-check">✓</span>
+            </div>
+
+            <div class="glass-pill-field">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input type="password" id="login-password" placeholder="Password" required />
+              <button type="button" class="eye-toggle-btn" data-eye="login-password">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+
+            <div class="auth-meta-row">
+              <label class="emerald-check-label">
+                <input type="checkbox" id="login-remember" checked />
+                <span class="custom-checkbox">✓</span>
+                <span data-i18n="remember">remember</span>
+              </label>
+              <button type="button" class="text-link-btn" id="btn-forgot-pass" data-i18n="forgot_pass">forgot password?</button>
+            </div>
+
+            <button type="submit" class="emerald-pill-btn glow-btn" data-i18n="login">Login</button>
+
+            <div class="auth-divider"><span data-i18n="or">or</span></div>
+
+            <!-- Strictly Google, Facebook, Twitter (X) -->
+            <div class="oauth-circle-row">
+              <button type="button" class="oauth-circle-btn glow-btn" data-provider="Google" title="Google">
+                <svg viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/><path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.9z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.1 7.4 24 12 24z"/></svg>
+              </button>
+              <button type="button" class="oauth-circle-btn glow-btn" data-provider="Facebook" title="Facebook">
+                <svg viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg>
+              </button>
+              <button type="button" class="oauth-circle-btn glow-btn" data-provider="Twitter" title="Twitter">
+                <svg viewBox="0 0 24 24" fill="#1DA1F2"><path d="M23.95 4.57a10 10 0 0 1-2.82.77 4.96 4.96 0 0 0 2.16-2.72c-.95.56-2 .96-3.12 1.19a4.92 4.92 0 0 0-8.38 4.48A13.98 13.98 0 0 1 1.64 3.16a4.92 4.92 0 0 0 1.52 6.57 4.9 4.9 0 0 1-2.23-.62v.06a4.93 4.93 0 0 0 3.95 4.83 4.9 4.9 0 0 1-2.22.08 4.93 4.93 0 0 0 4.6 3.42A9.87 9.87 0 0 1 0 19.54a13.94 13.94 0 0 0 7.55 2.21c9.05 0 14-7.5 14-14 0-.21 0-.42-.02-.63A9.94 9.94 0 0 0 24 4.57z"/></svg>
+              </button>
+            </div>
+
+            <p class="auth-switch-text">
+              <span data-i18n="no_account">Don't have an account?</span>
+              <button type="button" class="emerald-link-btn" id="btn-to-signup" data-i18n="create_new">Create new one</button>
+            </p>
+
+            <button type="button" class="guest-pill-btn glow-btn" id="btn-guest-login" data-i18n="guest_login">Guest Login</button>
+          </form>
+
+          <!-- SIGNUP FORM -->
+          <form id="form-signup" class="auth-form">
+            <h1 class="auth-heading" data-i18n="signup">Signup</h1>
+
+            <div class="glass-pill-field">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <input type="text" id="signup-name" placeholder="Full Name" required />
+            </div>
+
+            <div class="glass-pill-field">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg>
+              <input type="text" id="signup-identifier" placeholder="Email or Phone" required />
+            </div>
+
+            <div class="glass-pill-field">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input type="password" id="signup-password" placeholder="Password" required />
+            </div>
+
+            <div class="glass-pill-field">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input type="password" id="signup-confirm" placeholder="Confirm Password" required />
+              <span class="field-valid-check" id="signup-match-check">✓</span>
+            </div>
+
+            <label class="emerald-check-label terms-row">
+              <input type="checkbox" id="signup-terms" checked required />
+              <span class="custom-checkbox">✓</span>
+              <span data-i18n="accept_terms">Accept Terms &amp; Privacy Policy</span>
+            </label>
+
+            <button type="submit" class="emerald-pill-btn glow-btn" data-i18n="signup">Signup</button>
+
+            <p class="auth-switch-text">
+              <span data-i18n="have_account">Already have an account?</span>
+              <button type="button" class="emerald-link-btn" id="btn-to-login" data-i18n="login_now">Login now</button>
+            </p>
+
+            <button type="button" class="guest-pill-btn glow-btn" id="btn-guest-login-2" data-i18n="guest_login">Guest Login</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- LOGGED IN / GUEST CREATOR DASHBOARD -->
+      <div id="profile-dashboard" class="profile-dashboard hidden">
+        <header class="glass-header top-bar">
+          <span class="brand-title" id="profile-handle-top">@creator</span>
+          <div class="header-actions">
+            <button class="glass-icon-btn glow-btn" id="btn-profile-qr" title="QR Link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zm4 4h3v3h-3zm-4 3h3"/></svg>
+            </button>
+            <button class="glass-icon-btn glow-btn" id="btn-profile-settings" title="Settings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="profile-scroll">
+          <div class="glass-panel profile-hero-card">
+            <div class="profile-avatar-ring" id="btn-change-avatar">
+              <img id="profile-avatar-img" src="" alt="Avatar" hidden />
+              <span id="profile-avatar-initial">H</span>
+            </div>
+            <h2 id="profile-display-name">Creator</h2>
+            <p class="profile-bio" id="profile-bio-text">Every Creator's Need</p>
+            <span class="provider-badge" id="profile-provider-badge">Guest</span>
+
+            <div class="profile-stats-row">
+              <div class="stat-box"><strong id="stat-posts">0</strong><span data-i18n="posts">Posts</span></div>
+              <div class="stat-box"><strong id="stat-followers">128</strong><span data-i18n="followers">Followers</span></div>
+              <div class="stat-box"><strong id="stat-following">42</strong><span data-i18n="following">Following</span></div>
+              <div class="stat-box"><strong id="stat-likes">1.4K</strong><span data-i18n="likes">Likes</span></div>
+            </div>
+
+            <div class="profile-btn-row">
+              <button class="emerald-pill-btn sm glow-btn" id="btn-edit-profile" data-i18n="edit_profile">Edit Profile</button>
+              <button class="glass-pill-btn sm glow-btn" id="btn-publish-work" data-i18n="post">Post</button>
+              <button class="glass-pill-btn sm glow-btn" id="btn-switch-account" data-i18n="switch">Switch</button>
+            </div>
+          </div>
+
+          <!-- Swipeable Profile Content Tabs -->
+          <div class="profile-tabs-bar" id="profile-tabs-bar">
+            <button class="ptab active glow-btn" data-ptab="0" data-i18n="videos">Videos</button>
+            <button class="ptab glow-btn" data-ptab="1" data-i18n="shorts">Shorts</button>
+            <button class="ptab glow-btn" data-ptab="2" data-i18n="posts">Posts</button>
+            <button class="ptab glow-btn" data-ptab="3" data-i18n="templates">Templates</button>
+          </div>
+
+          <div class="swipe-viewport" id="profile-content-swipe">
+            <div class="swipe-track" id="profile-content-track">
+              <div class="swipe-page feed-grid" id="feed-videos"></div>
+              <div class="swipe-page feed-grid" id="feed-shorts"></div>
+              <div class="swipe-page feed-grid" id="feed-posts"></div>
+              <div class="swipe-page feed-grid" id="feed-templates"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Tab Navigation -->
+    <nav class="glass-nav bottom-nav" id="main-bottom-nav">
+      <button class="nav-item active glow-btn" data-view="view-home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span data-i18n="edit">Edit</span>
+      </button>
+      <button class="nav-item glow-btn" data-view="view-templates">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span data-i18n="templates">Templates</span>
+      </button>
+      <button class="nav-item glow-btn" data-view="view-profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span data-i18n="me">Me</span>
+      </button>
+    </nav>
+
+    <!-- =========================================================
+         VIEW 4: FULL-FEATURED MULTI-TRACK EDITOR WORKSPACE
+    ========================================================== -->
+    <section id="view-editor" class="editor-workspace hidden">
+      <!-- Top Studio Header -->
+      <header class="glass-header editor-top-bar">
+        <button class="glass-icon-btn glow-btn" id="btn-editor-exit" title="Back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+
+        <div class="editor-top-center">
+          <button class="glass-pill-xs glow-btn" id="btn-ratio-quick">16:9</button>
+          <button class="glass-pill-xs glow-btn" id="btn-res-quick">1080P · 60fps</button>
+        </div>
+
+        <div class="editor-top-right">
+          <button class="glass-icon-btn glow-btn" id="btn-studio-props" title="Properties">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          </button>
+          <button class="emerald-export-btn glow-btn" id="btn-open-export" data-i18n="export">Export</button>
+        </div>
+      </header>
+
+      <!-- Main Stage + Landscape Radial Wheel -->
+      <div class="editor-stage-area">
+        <!-- Landscape Left Quick Controls -->
+        <div class="landscape-side-rail left-rail">
+          <button class="glass-icon-btn glow-btn" id="btn-undo-ls" title="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg></button>
+          <button class="glass-icon-btn glow-btn" id="btn-redo-ls" title="Redo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg></button>
+          <button class="glass-icon-btn glow-btn" id="btn-capture-ls" title="Capture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V6a2 2 0 0 1 2-2h2M4 16v2a2 2 0 0 0 2 2h2m8-16h2a2 2 0 0 1 2 2v2m0 8v2a2 2 0 0 1-2 2h-2"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+
+        <!-- Interactive Preview Canvas -->
+        <div class="canvas-stage-wrapper" id="canvas-stage-wrapper">
+          <canvas id="studio-canvas" width="1280" height="720"></canvas>
+          <canvas id="graffiti-canvas" width="1280" height="720" class="overlay-draw-canvas"></canvas>
+          <div id="snap-guide-h" class="snap-guide horizontal hidden"></div>
+          <div id="snap-guide-v" class="snap-guide vertical hidden"></div>
+
+          <!-- Floating Handwriting / Graffiti Pad -->
+          <div id="handwriting-pad" class="glass-floating-pad hidden">
+            <button class="pad-btn active glow-btn" data-brush="basic" title="Pen">✎</button>
+            <button class="pad-btn glow-btn" data-brush="glow" title="Glow">✦</button>
+            <button class="pad-btn glow-btn" data-brush="rect" title="Rect">□</button>
+            <button class="pad-btn glow-btn" data-brush="circle" title="Circle">○</button>
+            <input type="color" id="graffiti-color" value="#16d46b" class="pad-color" />
+            <input type="range" id="graffiti-size" min="2" max="36" value="6" class="pad-slider" />
+            <button class="pad-btn glow-btn" id="btn-graffiti-eraser" title="Eraser">⌫</button>
+            <button class="pad-btn glow-btn" id="btn-graffiti-undo" title="Undo">↶</button>
+            <button class="pad-btn close glow-btn" id="btn-graffiti-done">✓</button>
+          </div>
+        </div>
+
+        <!-- Landscape Right Radial Wheel -->
+        <div class="landscape-side-rail right-rail">
+          <div class="radial-wheel glass-panel">
+            <button class="radial-btn top glow-btn" data-radial="media">Media</button>
+            <button class="radial-btn left glow-btn" data-radial="overlay">Layer</button>
+            <button class="radial-btn right glow-btn" data-radial="audio">Audio</button>
+            <button class="radial-btn bottom glow-btn" data-radial="text">Text</button>
+            <button class="radial-center-btn glow-btn" data-radial="cutout">AI</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Playback Transport Bar -->
+      <div class="glass-bar transport-bar">
+        <div class="transport-left">
+          <button class="glass-icon-xs glow-btn" id="btn-toggle-toolbar-rows" title="Row Mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+          </button>
+          <span class="timecode-pill" id="timecode-display">00:00.00 / 00:05.00</span>
+        </div>
+
+        <div class="transport-center">
+          <button class="glass-icon-xs glow-btn" id="btn-prev-frame" title="Prev">⏮</button>
+          <button class="emerald-play-btn glow-btn" id="btn-play-pause">▶</button>
+          <button class="glass-icon-xs glow-btn" id="btn-next-frame" title="Next">⏭</button>
+        </div>
+
+        <div class="transport-right">
+          <button class="glass-icon-xs glow-btn" id="btn-undo" title="Undo">↶</button>
+          <button class="glass-icon-xs glow-btn" id="btn-redo" title="Redo">↷</button>
+          <button class="glass-icon-xs glow-btn" id="btn-fullscreen-preview" title="Fullscreen">⛶</button>
+        </div>
+      </div>
+
+      <!-- Multi-Layer Timeline -->
+      <div class="timeline-container glass-panel" id="timeline-container">
+        <div class="timeline-ruler" id="timeline-ruler">
+          <span>00:00</span><span>00:02</span><span>00:04</span><span>00:06</span><span>00:08</span><span>00:10</span>
+        </div>
+        <div class="timeline-playhead" id="timeline-playhead">
+          <div class="playhead-cap"></div>
+          <div class="playhead-line"></div>
+        </div>
+
+        <div class="timeline-tracks-scroll" id="timeline-tracks-scroll">
+          <!-- Track 1: Main Video/Photo Track -->
+          <div class="track-row" id="track-main">
+            <button class="track-mute-btn glow-btn" id="btn-mute-main" title="Mute">🔊</button>
+            <div class="track-clips" id="clips-main"></div>
+            <button class="add-clip-plus glow-btn" id="btn-add-more-media">+</button>
+          </div>
+          <!-- Track 2: Overlay / PIP Track -->
+          <div class="track-row" id="track-overlay">
+            <span class="track-tag">PIP</span>
+            <div class="track-clips" id="clips-overlay"></div>
+          </div>
+          <!-- Track 3: Text & Stickers Track -->
+          <div class="track-row" id="track-text">
+            <span class="track-tag">TXT</span>
+            <div class="track-clips" id="clips-text"></div>
+          </div>
+          <!-- Track 4: Audio & Voiceover Track -->
+          <div class="track-row" id="track-audio">
+            <span class="track-tag">AUD</span>
+            <div class="track-clips" id="clips-audio"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Dock Toolbar -->
+      <div class="glass-dock bottom-dock" id="editor-bottom-dock">
+        <div class="dock-tools-scroll" id="dock-tools-list"></div>
+      </div>
+
+      <!-- Contextual Sub-Tool Drawer (Swipeable Tabs + Real Controls) -->
+      <div class="glass-drawer tool-drawer hidden" id="tool-drawer">
+        <div class="drawer-header">
+          <span class="drawer-title" id="drawer-title">Tool</span>
+          <div class="drawer-tabs" id="drawer-tabs"></div>
+          <button class="emerald-done-xs glow-btn" id="btn-drawer-done">✓</button>
+        </div>
+        <div class="drawer-body" id="drawer-body"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MODALS & SHEETS (OAuth, Forgot Pass, QR, Settings, Export)
+    ========================================================== -->
+    <!-- OAuth Third-Party Permission Modal -->
+    <div id="modal-oauth" class="glass-modal-backdrop hidden">
+      <div class="glass-modal-card">
+        <div class="oauth-modal-head">
+          <span class="oauth-provider-pill" id="oauth-provider-name">Google</span>
+          <button class="glass-icon-xs glow-btn" id="btn-close-oauth">✕</button>
+        </div>
+        <h3 data-i18n="choose_account">Choose an account</h3>
+        <p class="modal-sub" data-i18n="oauth_permission_desc">Heptop requests permission to access Name, Email, and Avatar.</p>
+        <div class="oauth-account-list" id="oauth-account-list"></div>
+        <div class="glass-pill-field sm">
+          <input type="email" id="oauth-custom-email" placeholder="Or enter email..." />
+        </div>
+        <div class="modal-btn-row">
+          <button class="glass-pill-btn sm glow-btn" id="btn-oauth-cancel" data-i18n="cancel">Cancel</button>
+          <button class="emerald-pill-btn sm glow-btn" id="btn-oauth-allow" data-i18n="allow">Allow</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Password Recovery Modal -->
+    <div id="modal-forgot" class="glass-modal-backdrop hidden">
+      <div class="glass-modal-card">
+        <div class="modal-header">
+          <h3 data-i18n="reset_password">Reset Password</h3>
+          <button class="glass-icon-xs glow-btn" id="btn-close-forgot">✕</button>
+        </div>
+        <div class="glass-pill-field sm">
+          <input type="text" id="forgot-id-input" placeholder="Email or Phone" />
+        </div>
+        <div class="glass-pill-field sm">
+          <input type="password" id="forgot-new-pass" placeholder="New Password" />
+        </div>
+        <button class="emerald-pill-btn sm glow-btn" id="btn-confirm-reset" data-i18n="save">Save</button>
+      </div>
+    </div>
+
+    <!-- QR Profile Share Modal -->
+    <div id="modal-qr" class="glass-modal-backdrop hidden">
+      <div class="glass-modal-card" style="align-items:center;text-align:center;">
+        <div class="modal-header" style="width:100%;">
+          <h3>QR Link</h3>
+          <button class="glass-icon-xs glow-btn" id="btn-close-qr">✕</button>
+        </div>
+        <canvas id="qr-canvas" width="180" height="180" style="border-radius:16px;background:#fff;padding:10px;"></canvas>
+        <p class="modal-sub" id="qr-handle-label">@creator</p>
+        <button class="emerald-pill-btn sm glow-btn" id="btn-copy-qr-link" data-i18n="copy_link">Copy Link</button>
+      </div>
+    </div>
+
+    <!-- Global App Settings Modal -->
+    <div id="modal-settings" class="glass-modal-backdrop hidden">
+      <div class="glass-modal-card lg">
+        <div class="modal-header">
+          <h3 data-i18n="settings">Settings</h3>
+          <button class="glass-icon-xs glow-btn" id="btn-close-settings">✕</button>
+        </div>
+        <div class="modal-scroll">
+          <!-- Theme Mode -->
+          <div class="setting-group">
+            <span class="setting-label" data-i18n="theme">Theme</span>
+            <div class="segmented-glass" id="seg-theme">
+              <button class="seg-btn glow-btn" data-theme-val="light" data-i18n="light">Light</button>
+              <button class="seg-btn active glow-btn" data-theme-val="dark" data-i18n="dark">Dark</button>
+              <button class="seg-btn glow-btn" data-theme-val="system" data-i18n="system">System</button>
+            </div>
+          </div>
+
+          <!-- 3-Mode Orientation Lock -->
+          <div class="setting-group">
+            <span class="setting-label" data-i18n="orientation">Orientation</span>
+            <div class="segmented-glass" id="seg-orientation">
+              <button class="seg-btn active glow-btn" data-orient-val="auto" data-i18n="auto_rotate">Auto</button>
+              <button class="seg-btn glow-btn" data-orient-val="portrait" data-i18n="portrait">Portrait</button>
+              <button class="seg-btn glow-btn" data-orient-val="landscape" data-i18n="landscape">Landscape</button>
+            </div>
+          </div>
+
+          <!-- Multi-Language Selector -->
+          <div class="setting-group">
+            <span class="setting-label" data-i18n="language">Language</span>
+            <select id="select-language" class="glass-select">
+              <option value="en">English</option>
+              <option value="hi">हिन्दी (Hindi)</option>
+              <option value="bn">বাংলা (Bangla)</option>
+              <option value="es">Español</option>
+              <option value="ar">العربية</option>
+            </select>
+          </div>
+
+          <!-- Toggles -->
+          <div class="setting-row-toggle">
+            <span data-i18n="hw_accel">Hardware Acceleration</span>
+            <input type="checkbox" id="chk-hw-accel" class="emerald-switch" checked />
+          </div>
+          <div class="setting-row-toggle">
+            <span data-i18n="proxy_mode">4K Proxy Preview</span>
+            <input type="checkbox" id="chk-proxy" class="emerald-switch" />
+          </div>
+          <div class="setting-row-toggle">
+            <span data-i18n="auto_ending">Auto Ending Card</span>
+            <input type="checkbox" id="chk-ending" class="emerald-switch" />
+          </div>
+
+          <!-- Storage & Cache -->
+          <div class="setting-row-action">
+            <div>
+              <span data-i18n="cache">Cache</span>
+              <small id="cache-size-label">14.2 MB</small>
+            </div>
+            <button class="glass-pill-xs glow-btn" id="btn-clear-cache" data-i18n="clear">Clear</button>
+          </div>
+
+          <!-- Feedback Box -->
+          <div class="setting-group">
+            <span class="setting-label" data-i18n="feedback">Feedback</span>
+            <textarea id="feedback-input" class="glass-textarea" rows="2" placeholder="Write something..."></textarea>
+            <button class="emerald-pill-btn sm glow-btn" id="btn-send-feedback" data-i18n="send">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- In-Studio Property Settings Modal -->
+    <div id="modal-props" class="glass-modal-backdrop hidden">
+      <div class="glass-modal-card lg">
+        <div class="modal-header">
+          <h3 data-i18n="properties">Properties</h3>
+          <button class="glass-icon-xs glow-btn" id="btn-close-props">✕</button>
+        </div>
+        <div class="modal-scroll">
+          <div class="setting-row-toggle">
+            <span data-i18n="snap_screen">Snap to Screen</span>
+            <input type="checkbox" id="prop-snap-screen" class="emerald-switch" checked />
+          </div>
+          <div class="setting-row-toggle">
+            <span data-i18n="snap_timeline">Snap to Timeline</span>
+            <input type="checkbox" id="prop-snap-timeline" class="emerald-switch" checked />
+          </div>
+          <div class="setting-group">
+            <span class="setting-label" data-i18n="photo_mode">Photo Mode</span>
+            <div class="segmented-glass" id="prop-photo-mode">
+              <button class="seg-btn active glow-btn" data-pmode="fit">Fit</button>
+              <button class="seg-btn glow-btn" data-pmode="fill">Fill</button>
+              <button class="seg-btn glow-btn" data-pmode="auto">Auto</button>
+            </div>
+          </div>
+          <div class="setting-group">
+            <span class="setting-label"><span data-i18n="video_fade_in">Video Fade-in</span>: <b id="val-vfade-in">0.0s</b></span>
+            <input type="range" id="rng-vfade-in" min="0" max="5" step="0.5" value="0" class="emerald-range" />
+          </div>
+          <div class="setting-group">
+            <span class="setting-label"><span data-i18n="video_fade_out">Video Fade-out</span>: <b id="val-vfade-out">0.0s</b></span>
+            <input type="range" id="rng-vfade-out" min="0" max="5" step="0.5" value="0" class="emerald-range" />
+          </div>
+          <div class="setting-group">
+            <span class="setting-label"><span data-i18n="master_vol">Master Volume</span>: <b id="val-master-vol">100%</b></span>
+            <input type="range" id="rng-master-vol" min="0" max="200" step="5" value="100" class="emerald-range" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Zero-Watermark Export & Share Modal -->
+    <div id="modal-export" class="glass-modal-backdrop hidden">
+      <div class="glass-modal-card">
+        <div class="modal-header">
+          <h3 data-i18n="export">Export</h3>
+          <button class="glass-icon-xs glow-btn" id="btn-close-export">✕</button>
+        </div>
+        <div id="export-config-view">
+          <div class="setting-group">
+            <span class="setting-label" data-i18n="format">Format</span>
+            <div class="segmented-glass" id="export-format-seg">
+              <button class="seg-btn active glow-btn" data-efmt="video">Video</button>
+              <button class="seg-btn glow-btn" data-efmt="gif">GIF</button>
+              <button class="seg-btn glow-btn" data-efmt="png">PNG</button>
+            </div>
+          </div>
+          <div class="setting-group">
+            <span class="setting-label" data-i18n="resolution">Resolution</span>
+            <div class="segmented-glass" id="export-res-seg">
+              <button class="seg-btn glow-btn" data-eres="720">720P</button>
+              <button class="seg-btn active glow-btn" data-eres="1080">1080P</button>
+              <button class="seg-btn glow-btn" data-eres="2160">4K</button>
+            </div>
+          </div>
+          <div class="setting-group">
+            <span class="setting-label" data-i18n="fps">Frame Rate</span>
+            <div class="segmented-glass" id="export-fps-seg">
+              <button class="seg-btn glow-btn" data-efps="24">24</button>
+              <button class="seg-btn active glow-btn" data-efps="30">30</button>
+              <button class="seg-btn glow-btn" data-efps="60">60</button>
+            </div>
+          </div>
+          <div class="export-size-info">
+            <span data-i18n="est_size">Est. Size</span>: <strong id="export-est-size">18.4 MB</strong> · <span class="emerald-tag">Zero Watermark</span>
+          </div>
+          <button class="emerald-pill-btn glow-btn" id="btn-start-render" data-i18n="export_now">Export Now</button>
+        </div>
+
+        <div id="export-progress-view" class="hidden">
+          <div class="progress-ring-box">
+            <span id="export-percent-text">0%</span>
+          </div>
+          <p class="modal-sub" data-i18n="rendering">Rendering...</p>
+        </div>
+
+        <div id="export-done-view" class="hidden">
+          <div class="done-check-badge">✓</div>
+          <h4 data-i18n="saved">Saved</h4>
+          <div class="share-row">
+            <button class="glass-pill-xs glow-btn" data-share="YouTube">YouTube</button>
+            <button class="glass-pill-xs glow-btn" data-share="Instagram">Instagram</button>
+            <button class="glass-pill-xs glow-btn" data-share="Download">Save File</button>
+          </div>
+          <button class="emerald-pill-btn sm glow-btn" id="btn-export-finish" data-i18n="done">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Teleprompter Floating Overlay -->
+    <div id="modal-teleprompter" class="glass-modal-backdrop hidden">
+      <div class="glass-modal-card">
+        <div class="modal-header">
+          <h3 data-i18n="prompter">Prompter</h3>
+          <button class="glass-icon-xs glow-btn" id="btn-close-prompter">✕</button>
+        </div>
+        <textarea id="prompter-text" class="glass-textarea" rows="5">Welcome to Heptop. Every Creator's Need.</textarea>
+        <div class="setting-group">
+          <span class="setting-label">Speed</span>
+          <input type="range" id="prompter-speed" min="1" max="10" value="3" class="emerald-range" />
+        </div>
+        <button class="emerald-pill-btn sm glow-btn" id="btn-toggle-prompter-scroll">Start / Pause</button>
+      </div>
+    </div>
+
+    <!-- Trash & Cloud Modal -->
+    <div id="modal-utility" class="glass-modal-backdrop hidden">
+      <div class="glass-modal-card">
+        <div class="modal-header">
+          <h3 id="utility-modal-title">Trash</h3>
+          <button class="glass-icon-xs glow-btn" id="btn-close-utility">✕</button>
+        </div>
+        <div id="utility-modal-body" class="modal-scroll"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="heptop-toast" class="glass-toast hidden"></div>
+  </div>
+</body>
+</html>
+  <script>
+/* =========================================================
+   HEPTOP — COMPLETE VIDEO/PHOTO ENGINE, AUTH, I18N & STUDIO JS
+========================================================= */
+
+(() => {
+  "use strict";
+
+  // ---------------------------------------------------------
+  // 1. SAFE STORAGE & LOCAL STATE
+  // ---------------------------------------------------------
+  const MemoryStore = {};
+  const SafeStorage = {
+    get(key, fallback = null) {
+      try {
+        const raw = localStorage.getItem("heptop_" + key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return MemoryStore[key] !== undefined ? MemoryStore[key] : fallback;
+      }
+    },
+    set(key, val) {
+      MemoryStore[key] = val;
+      try {
+        localStorage.setItem("heptop_" + key, JSON.stringify(val));
+      } catch {}
+    }
+  };
+
+  // ---------------------------------------------------------
+  // 2. COMPLETE MULTI-LANGUAGE DICTIONARY
+  // ---------------------------------------------------------
+  const I18N = {
+    en: {
+      new_video: "New Video", multi_track: "Multi-Track", photo_edit: "Photo", retouch_fx: "Retouch & FX",
+      quick_tools: "Quick Tools", cutout: "Cutout", retouch: "Retouch", prompter: "Prompter", collage: "Collage",
+      camera: "Camera", captions: "Captions", compress: "Compress", extract: "Extract",
+      drafts: "Drafts", all: "All", video: "Video", photo: "Photo", templates: "Templates", search: "Search...",
+      reels: "Reels", vlog: "Vlog", gaming: "Gaming", cinematic: "Cinematic", beat: "Beat Sync",
+      hi_there: "Hi, There", welcome_back: "Welcome Back", remember: "remember", forgot_pass: "forgot password?",
+      login: "Login", or: "or", no_account: "Don't have an account?", create_new: "Create new one",
+      guest_login: "Guest Login", signup: "Signup", accept_terms: "Accept Terms & Privacy Policy",
+      have_account: "Already have an account?", login_now: "Login now",
+      reset_password: "Reset Password", save: "Save", copy_link: "Copy Link",
+      posts: "Posts", followers: "Followers", following: "Following", likes: "Likes",
+      edit_profile: "Edit Profile", post: "Post", switch: "Switch", videos: "Videos", shorts: "Shorts",
+      edit: "Edit", me: "Me", export: "Export",
+      choose_account: "Choose an account", oauth_permission_desc: "Heptop requests permission to access Name, Email, and Avatar.",
+      cancel: "Cancel", allow: "Allow", settings: "Settings", theme: "Theme", light: "Light", dark: "Dark",
+      system: "System", orientation: "Orientation", auto_rotate: "Auto", portrait: "Portrait", landscape: "Landscape",
+      language: "Language", hw_accel: "Hardware Acceleration", proxy_mode: "4K Proxy Preview",
+      auto_ending: "Auto Ending Card", cache: "Cache", clear: "Clear", feedback: "Feedback", send: "Send",
+      properties: "Properties", snap_screen: "Snap to Screen", snap_timeline: "Snap to Timeline",
+      photo_mode: "Photo Mode", video_fade_in: "Video Fade-in", video_fade_out: "Video Fade-out",
+      master_vol: "Master Volume", format: "Format", resolution: "Resolution", fps: "Frame Rate",
+      est_size: "Est. Size", export_now: "Export Now", rendering: "Rendering...", saved: "Saved", done: "Done",
+      t_split: "Split", t_speed: "Speed", t_filter: "Filter", t_adjust: "Adjust", t_fx: "Effects",
+      t_text: "Text", t_audio: "Audio", t_pip: "Overlay", t_cutout: "Cutout", t_beauty: "Beauty",
+      t_anim: "Animation", t_crop: "Crop", t_mask: "Mask", t_draw: "Draw", t_chroma: "Chroma",
+      t_trans: "Transition", t_bg: "Canvas", t_freeze: "Freeze", t_reverse: "Reverse", t_dup: "Duplicate",
+      t_del: "Delete",
+      f_none: "Original", f_emerald: "Emerald", f_cinema: "Cinema", f_vivid: "Vivid", f_noir: "Noir",
+      f_warm: "Golden", f_cool: "Arctic", f_cyber: "Cyber", f_vintage: "Vintage", f_hdr: "HDR Pro",
+      a_bright: "Brightness", a_contrast: "Contrast", a_sat: "Saturation", a_temp: "Warmth",
+      a_sharp: "Sharpen", a_vignette: "Vignette", a_fade: "Fade", a_hue: "Hue",
+      tab_regular: "Regular", tab_curve: "Curve", tab_in: "In", tab_out: "Out", tab_combo: "Combo",
+      tab_beauty: "Face", tab_makeup: "Makeup", tab_body: "Body",
+      tab_voice: "Voice FX", tab_denoise: "Denoise"
+    },
+    hi: {
+      new_video: "नया वीडियो", multi_track: "मल्टी-ट्रैक", photo_edit: "फ़ोटो", retouch_fx: "रीटच व FX",
+      quick_tools: "क्विक टूल्स", cutout: "कटआउट", retouch: "रीटच", prompter: "प्रॉम्प्टर", collage: "कोलाज",
+      camera: "कैमरा", captions: "कैप्शन", compress: "कंप्रेस", extract: "ऑडियो निकालें",
+      drafts: "ड्राफ्ट्स", all: "सभी", video: "वीडियो", photo: "फ़ोटो", templates: "टेम्प्लेट्स", search: "खोजें...",
+      reels: "रील्स", vlog: "व्लॉग", gaming: "गेमिंग", cinematic: "सिनेमैटिक", beat: "बीट सिंक",
+      hi_there: "नमस्ते", welcome_back: "वापसी पर स्वागत है", remember: "याद रखें", forgot_pass: "पासवर्ड भूल गए?",
+      login: "लॉगिन", or: "या", no_account: "खाता नहीं है?", create_new: "नया बनाएँ",
+      guest_login: "गेस्ट लॉगिन", signup: "साइन अप", accept_terms: "नियम और गोपनीयता स्वीकार करें",
+      have_account: "पहले से खाता है?", login_now: "अभी लॉगिन करें",
+      reset_password: "पासवर्ड रीसेट", save: "सेव करें", copy_link: "लिंक कॉपी करें",
+      posts: "पोस्ट", followers: "फ़ॉलोअर्स", following: "फ़ॉलोइंग", likes: "लाइक्स",
+      edit_profile: "प्रोफ़ाइल बदलें", post: "पोस्ट", switch: "खाता बदलें", videos: "वीडियो", shorts: "शॉर्ट्स",
+      edit: "एडिट", me: "प्रोफ़ाइल", export: "एक्सपोर्ट",
+      choose_account: "खाता चुनें", oauth_permission_desc: "Heptop आपका नाम, ईमेल और प्रोफ़ाइल फ़ोटो उपयोग करने की अनुमति चाहता है।",
+      cancel: "रद्द करें", allow: "अनुमति दें", settings: "सेटिंग्स", theme: "थीम", light: "लाइट (सफ़ेद)", dark: "डार्क",
+      system: "सिस्टम", orientation: "स्क्रीन मोड", auto_rotate: "ऑटो", portrait: "पोर्ट्रेट", landscape: "लैंडस्केप",
+      language: "भाषा", hw_accel: "हार्डवेयर एक्सेलेरेशन", proxy_mode: "4K प्रॉक्सी प्रीव्यू",
+      auto_ending: "ऑटो एंडिंग कार्ड", cache: "कैश", clear: "साफ़ करें", feedback: "फ़ीडबैक", send: "भेजें",
+      properties: "प्रॉपर्टीज़", snap_screen: "स्क्रीन स्नैप", snap_timeline: "टाइमलाइन स्नैप",
+      photo_mode: "फ़ोटो मोड", video_fade_in: "वीडियो फ़ेड-इन", video_fade_out: "वीडियो फ़ेड-आउट",
+      master_vol: "मास्टर वॉल्यूम", format: "फ़ॉर्मेट", resolution: "क्वालिटी", fps: "फ़्रेम रेट",
+      est_size: "अनुमानित साइज़", export_now: "अभी एक्सपोर्ट करें", rendering: "रेंडर हो रहा है...", saved: "सेव हो गया", done: "ठीक है",
+      t_split: "कट/स्प्लिट", t_speed: "स्पीड", t_filter: "फ़िल्टर", t_adjust: "एडजस्ट", t_fx: "इफ़ेक्ट्स",
+      t_text: "टेक्स्ट", t_audio: "ऑडियो", t_pip: "ओवरले", t_cutout: "कटआउट", t_beauty: "ब्यूटी",
+      t_anim: "एनिमेशन", t_crop: "क्रॉप", t_mask: "मास्क", t_draw: "ड्रॉ", t_chroma: "क्रोमा की",
+      t_trans: "ट्रांज़िशन", t_bg: "कैनवास", t_freeze: "फ़्रीज़", t_reverse: "रिवर्स", t_dup: "डुप्लीकेट",
+      t_del: "डिलीट",
+      f_none: "ओरिजिनल", f_emerald: "एमराल्ड", f_cinema: "सिनेमा", f_vivid: "विविड", f_noir: "ब्लैक एंड व्हाइट",
+      f_warm: "गोल्डन", f_cool: "आर्कटिक", f_cyber: "साइबर", f_vintage: "विंटेज", f_hdr: "HDR प्रो",
+      a_bright: "चमक", a_contrast: "कंट्रास्ट", a_sat: "सैचुरेशन", a_temp: "गर्माहट",
+      a_sharp: "शार्पनेस", a_vignette: "विनेट", a_fade: "फ़ेड", a_hue: "रंग (Hue)",
+      tab_regular: "सामान्य", tab_curve: "कर्व", tab_in: "इन", tab_out: "आउट", tab_combo: "कॉम्बो",
+      tab_beauty: "चेहरा", tab_makeup: "मेकअप", tab_body: "बॉडी",
+      tab_voice: "वॉइस FX", tab_denoise: "नॉइज़ हटाएँ"
+    },
+    bn: {
+      new_video: "নতুন ভিডিও", multi_track: "মাল্টি-ট্র্যাক", photo_edit: "ফটো", retouch_fx: "রিটাচ ও FX",
+      quick_tools: "কুইক টুলস", cutout: "কাটআউট", retouch: "রিটাচ", prompter: "প্রম্পটার", collage: "কোলাজ",
+      camera: "ক্যামেরা", captions: "ক্যাপশন", compress: "কম্প্রেস", extract: "অডিও এক্সট্র্যাক্ট",
+      drafts: "ড্রাফটস", all: "সব", video: "ভিডিও", photo: "ফটো", templates: "টেমপ্লেট", search: "খুঁজুন...",
+      reels: "রিলস", vlog: "ভ্লগ", gaming: "গেমিং", cinematic: "সিনেম্যাটিক", beat: "বিট সিঙ্ক",
+      hi_there: "হ্যালো", welcome_back: "স্বাগতম", remember: "মনে রাখুন", forgot_pass: "পাসওয়ার্ড ভুলে গেছেন?",
+      login: "লগইন", or: "অথবা", no_account: "অ্যাকাউন্ট নেই?", create_new: "নতুন তৈরি করুন",
+      guest_login: "গেস্ট লগইন", signup: "সাইন আপ", accept_terms: "শর্তাবলী ও গোপনীয়তা স্বীকার করুন",
+      have_account: "আগেই অ্যাকাউন্ট আছে?", login_now: "এখনই লগইন করুন",
+      reset_password: "পাসওয়ার্ড রিসেট", save: "সেভ", copy_link: "লিঙ্ক কপি",
+      posts: "পোস্ট", followers: "ফলোয়ার", following: "ফলোয়িং", likes: "লাইক",
+      edit_profile: "প্রোফাইল এডিট", post: "পোস্ট", switch: "পরিবর্তন", videos: "ভিডিও", shorts: "শর্টস",
+      edit: "এডিট", me: "আমি", export: "এক্সপোর্ট",
+      choose_account: "অ্যাকাউন্ট নির্বাচন করুন", oauth_permission_desc: "Heptop আপনার নাম, ইমেইল এবং প্রোফাইল ছবি অ্যাক্সেসের অনুমতি চাইছে।",
+      cancel: "বাতিল", allow: "অনুমতি দিন", settings: "সেটিংস", theme: "থিম", light: "লাইট", dark: "ডার্ক",
+      system: "সিস্টেম", orientation: "ওরিয়েন্টেশন", auto_rotate: "অটো", portrait: "পোর্ট্রেট", landscape: "ল্যান্ডস্কেপ",
+      language: "ভাষা", hw_accel: "হার্ডওয়্যার অ্যাক্সিলারেশন", proxy_mode: "4K প্রক্সি প্রিভিউ",
+      auto_ending: "অটো এন্ডিং কার্ড", cache: "ক্যাশ", clear: "পরিষ্কার", feedback: "ফিডব্যাক", send: "পাঠান",
+      properties: "প্রপার্টিজ", snap_screen: "স্ক্রিন স্ন্যাপ", snap_timeline: "টাইমলাইন স্ন্যাপ",
+      photo_mode: "ফটো মোড", video_fade_in: "ভিডিও ফেড-ইন", video_fade_out: "ভিডিও ফেড-আউট",
+      master_vol: "মাস্টার ভলিউম", format: "ফরম্যাট", resolution: "রেজোলিউশন", fps: "ফ্রেম রেট",
+      est_size: "আনুমানিক সাইজ", export_now: "এক্সপোর্ট করুন", rendering: "রেন্ডার হচ্ছে...", saved: "সেভ হয়েছে", done: "সম্পন্ন",
+      t_split: "স্প্লিট", t_speed: "স্পিড", t_filter: "ফিল্টার", t_adjust: "অ্যাডজাস্ট", t_fx: "ইফেক্টস",
+      t_text: "টেক্সট", t_audio: "অডিও", t_pip: "ওভারলে", t_cutout: "কাটআউট", t_beauty: "বিউটি",
+      t_anim: "অ্যানিমেশন", t_crop: "ক্রপ", t_mask: "মাস্ক", t_draw: "ড্র", t_chroma: "ক্রোমা",
+      t_trans: "ট্রানজিশন", t_bg: "ক্যানভাস", t_freeze: "ফ্রিজ", t_reverse: "রিভার্স", t_dup: "ডুপ্লিকেট",
+      t_del: "ডিলিট",
+      f_none: "অরিজিনাল", f_emerald: "এমেরাল্ড", f_cinema: "সিনেমা", f_vivid: "ভিভিড", f_noir: "সাদা-কালো",
+      f_warm: "গোল্ডেন", f_cool: "আর্কটিক", f_cyber: "সাইবার", f_vintage: "ভিন্টেজ", f_hdr: "HDR প্রো",
+      a_bright: "উজ্জ্বলতা", a_contrast: "কনট্রাস্ট", a_sat: "স্যাচুরেশন", a_temp: "উষ্ণতা",
+      a_sharp: "শার্পনেস", a_vignette: "ভিনিয়েট", a_fade: "ফেড", a_hue: "হিউ",
+      tab_regular: "সাধারণ", tab_curve: "কার্ভ", tab_in: "ইন", tab_out: "আউট", tab_combo: "কম্বো",
+      tab_beauty: "ফেস", tab_makeup: "মেকআপ", tab_body: "বডি",
+      tab_voice: "ভয়েস FX", tab_denoise: "নয়েজ রিমুভ"
+    },
+    es: {
+      new_video: "Nuevo Video", multi_track: "Multipista", photo_edit: "Foto", retouch_fx: "Retoque y FX",
+      quick_tools: "Herramientas", cutout: "Recorte", retouch: "Retoque", prompter: "Prompter", collage: "Collage",
+      camera: "Cámara", captions: "Subtítulos", compress: "Comprimir", extract: "Extraer Audio",
+      drafts: "Borradores", all: "Todo", video: "Video", photo: "Foto", templates: "Plantillas", search: "Buscar...",
+      reels: "Reels", vlog: "Vlog", gaming: "Gaming", cinematic: "Cine", beat: "Ritmo",
+      hi_there: "Hola", welcome_back: "Bienvenido", remember: "recordar", forgot_pass: "¿olvidaste contraseña?",
+      login: "Entrar", or: "o", no_account: "¿No tienes cuenta?", create_new: "Crear nueva",
+      guest_login: "Modo Invitado", signup: "Registro", accept_terms: "Aceptar Términos y Privacidad",
+      have_account: "¿Ya tienes cuenta?", login_now: "Entrar ahora",
+      reset_password: "Restablecer", save: "Guardar", copy_link: "Copiar Enlace",
+      posts: "Posts", followers: "Seguidores", following: "Siguiendo", likes: "Me gusta",
+      edit_profile: "Editar Perfil", post: "Publicar", switch: "Cambiar", videos: "Videos", shorts: "Shorts",
+      edit: "Editar", me: "Yo", export: "Exportar",
+      choose_account: "Elegir cuenta", oauth_permission_desc: "Heptop solicita permiso para acceder a tu Nombre, Correo y Avatar.",
+      cancel: "Cancelar", allow: "Permitir", settings: "Ajustes", theme: "Tema", light: "Claro", dark: "Oscuro",
+      system: "Sistema", orientation: "Orientación", auto_rotate: "Auto", portrait: "Vertical", landscape: "Horizontal",
+      language: "Idioma", hw_accel: "Aceleración Hardware", proxy_mode: "Vista Previa 4K",
+      auto_ending: "Cierre Automático", cache: "Caché", clear: "Limpiar", feedback: "Comentarios", send: "Enviar",
+      properties: "Propiedades", snap_screen: "Ajustar Pantalla", snap_timeline: "Ajustar Línea",
+      photo_mode: "Modo Foto", video_fade_in: "Entrada Gradual", video_fade_out: "Salida Gradual",
+      master_vol: "Volumen Maestro", format: "Formato", resolution: "Resolución", fps: "FPS",
+      est_size: "Tamaño Est.", export_now: "Exportar Ahora", rendering: "Renderizando...", saved: "Guardado", done: "Listo",
+      t_split: "Dividir", t_speed: "Velocidad", t_filter: "Filtro", t_adjust: "Ajustar", t_fx: "Efectos",
+      t_text: "Texto", t_audio: "Audio", t_pip: "Capa", t_cutout: "Recorte", t_beauty: "Belleza",
+      t_anim: "Animación", t_crop: "Recortar", t_mask: "Máscara", t_draw: "Dibujar", t_chroma: "Croma",
+      t_trans: "Transición", t_bg: "Lienzo", t_freeze: "Congelar", t_reverse: "Invertir", t_dup: "Duplicar",
+      t_del: "Borrar",
+      f_none: "Original", f_emerald: "Esmeralda", f_cinema: "Cine", f_vivid: "Vívido", f_noir: "Blanco/Negro",
+      f_warm: "Dorado", f_cool: "Ártico", f_cyber: "Ciber", f_vintage: "Vintage", f_hdr: "HDR Pro",
+      a_bright: "Brillo", a_contrast: "Contraste", a_sat: "Saturación", a_temp: "Calidez",
+      a_sharp: "Nitidez", a_vignette: "Viñeta", a_fade: "Desvanecer", a_hue: "Tono",
+      tab_regular: "Normal", tab_curve: "Curva", tab_in: "Entrada", tab_out: "Salida", tab_combo: "Combo",
+      tab_beauty: "Rostro", tab_makeup: "Maquillaje", tab_body: "Cuerpo",
+      tab_voice: "Voz FX", tab_denoise: "Sin Ruido"
+    },
+    ar: {
+      new_video: "فيديو جديد", multi_track: "متعدد المسارات", photo_edit: "صورة", retouch_fx: "تعديل ومؤثرات",
+      quick_tools: "أدوات سريعة", cutout: "قص ذكي", retouch: "تجميل", prompter: "ملقن", collage: "كولاج",
+      camera: "كاميرا", captions: "ترجمة", compress: "ضغط", extract: "استخراج صوت",
+      drafts: "المسودات", all: "الكل", video: "فيديو", photo: "صورة", templates: "قوالب", search: "بحث...",
+      reels: "ريلز", vlog: "فلوق", gaming: "ألعاب", cinematic: "سينمائي", beat: "إيقاع",
+      hi_there: "مرحباً", welcome_back: "أهلاً بعودتك", remember: "تذكرني", forgot_pass: "نسيت كلمة المرور؟",
+      login: "دخول", or: "أو", no_account: "ليس لديك حساب؟", create_new: "إنشاء حساب",
+      guest_login: "دخول كزائر", signup: "تسجيل", accept_terms: "الموافقة على الشروط والخصوصية",
+      have_account: "لديك حساب بالفعل؟", login_now: "سجل الدخول الآن",
+      reset_password: "إعادة تعيين", save: "حفظ", copy_link: "نسخ الرابط",
+      posts: "منشورات", followers: "متابعون", following: "يتابع", likes: "إعجابات",
+      edit_profile: "تعديل الملف", post: "نشر", switch: "تبديل", videos: "فيديوهات", shorts: "شورتس",
+      edit: "تعديل", me: "حسابي", export: "تصدير",
+      choose_account: "اختر حساباً", oauth_permission_desc: "يطلب Heptop إذن الوصول إلى الاسم والبريد والصورة.",
+      cancel: "إلغاء", allow: "سماح", settings: "الإعدادات", theme: "المظهر", light: "فاتح", dark: "داكن",
+      system: "النظام", orientation: "الاتجاه", auto_rotate: "تلقائي", portrait: "عمودي", landscape: "أفقي",
+      language: "اللغة", hw_accel: "تسريع الأجهزة", proxy_mode: "معاينة 4K",
+      auto_ending: "خاتمة تلقائية", cache: "الذاكرة المؤقتة", clear: "مسح", feedback: "ملاحظات", send: "إرسال",
+      properties: "الخصائص", snap_screen: "محاذاة الشاشة", snap_timeline: "محاذاة المسار",
+      photo_mode: "وضع الصورة", video_fade_in: "تلاشي البداية", video_fade_out: "تلاشي النهاية",
+      master_vol: "الصوت الرئيسي", format: "الصيغة", resolution: "الدقة", fps: "الإطارات",
+      est_size: "الحجم المتوقع", export_now: "تصدير الآن", rendering: "جاري التصدير...", saved: "تم الحفظ", done: "تم",
+      t_split: "تقسيم", t_speed: "سرعة", t_filter: "فلتر", t_adjust: "ضبط", t_fx: "مؤثرات",
+      t_text: "نص", t_audio: "صوت", t_pip: "طبقة", t_cutout: "قص", t_beauty: "تجميل",
+      t_anim: "حركة", t_crop: "اقتصاص", t_mask: "قناع", t_draw: "رسم", t_chroma: "كروما",
+      t_trans: "انتقال", t_bg: "خلفية", t_freeze: "تجميد", t_reverse: "عكس", t_dup: "تكرار",
+      t_del: "حذف",
+      f_none: "أصلي", f_emerald: "زمردي", f_cinema: "سينما", f_vivid: "حيوي", f_noir: "أبيض وأسود",
+      f_warm: "ذهبي", f_cool: "بارد", f_cyber: "سايبر", f_vintage: "كلاسيكي", f_hdr: "HDR برو",
+      a_bright: "سطوع", a_contrast: "تباين", a_sat: "تشبع", a_temp: "دفء",
+      a_sharp: "حدة", a_vignette: "تظليل", a_fade: "تلاشي", a_hue: "درجة اللون",
+      tab_regular: "عادي", tab_curve: "منحنى", tab_in: "دخول", tab_out: "خروج", tab_combo: "مدمج",
+      tab_beauty: "وجه", tab_makeup: "مكياج", tab_body: "جسم",
+      tab_voice: "تغيير الصوت", tab_denoise: "إزالة الضوضاء"
+    }
+  };
+
+  let currentLang = SafeStorage.get("lang", "en");
+  const t = (key) => (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+
+  function applyTranslations() {
+    document.documentElement.setAttribute("data-lang", currentLang);
+    document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      el.textContent = t(el.getAttribute("data-i18n"));
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      el.placeholder = t(el.getAttribute("data-i18n-placeholder"));
+    });
+    renderDockTools();
+    if (!document.getElementById("tool-drawer").classList.contains("hidden") && studio.activeTool) {
+      openStudioTool(studio.activeTool);
+    }
+  }
+
+  // ---------------------------------------------------------
+  // 3. SHAPE-MATCHED WHITE CLICK GLOW & TOAST
+  // ---------------------------------------------------------
+  document.addEventListener("pointerdown", (e) => {
+    const btn = e.target.closest(".glow-btn");
+    if (!btn) return;
+    btn.classList.remove("is-glowing");
+    void btn.offsetWidth;
+    btn.classList.add("is-glowing");
+    setTimeout(() => btn.classList.remove("is-glowing"), 260);
+  });
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById("heptop-toast");
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add("hidden"), 2200);
+  }
+
+  // ---------------------------------------------------------
+  // 4. THEME (LIGHT / DARK / SYSTEM) & 3-MODE ORIENTATION LOCK
+  // ---------------------------------------------------------
+  function applyTheme(mode) {
+    SafeStorage.set("theme", mode);
+    let resolved = mode;
+    if (mode === "system") {
+      resolved = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    }
+    document.documentElement.setAttribute("data-theme", resolved);
+    document.querySelectorAll("#seg-theme .seg-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.themeVal === mode);
+    });
+  }
+
+  async function applyOrientation(mode) {
+    SafeStorage.set("orientation", mode);
+    document.documentElement.setAttribute("data-orientation", mode);
+    document.querySelectorAll("#seg-orientation .seg-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.orientVal === mode);
+    });
+    try {
+      if (screen.orientation && screen.orientation.lock) {
+        if (mode === "auto") screen.orientation.unlock();
+        else await screen.orientation.lock(mode);
+      }
+    } catch {}
+  }
+
+  applyTheme(SafeStorage.get("theme", "dark"));
+  applyOrientation(SafeStorage.get("orientation", "auto"));
+
+  // ---------------------------------------------------------
+  // 5. TOUCH SWIPE / SLIDE GESTURE ENGINE
+  // ---------------------------------------------------------
+  function bindSwipeCarousel(viewportEl, trackEl, pageCount, onPageChange) {
+    if (!viewportEl || !trackEl) return { goTo: () => {} };
+    let index = 0;
+    let startX = 0;
+    let deltaX = 0;
+    let dragging = false;
+
+    const goTo = (idx) => {
+      index = Math.max(0, Math.min(pageCount - 1, idx));
+      trackEl.style.transform = `translateX(-${index * 100}%)`;
+      if (onPageChange) onPageChange(index);
+    };
+
+    viewportEl.addEventListener("touchstart", (e) => {
+      startX = e.touches[0].clientX;
+      deltaX = 0;
+      dragging = true;
+      trackEl.style.transition = "none";
+    }, { passive: true });
+
+    viewportEl.addEventListener("touchmove", (e) => {
+      if (!dragging) return;
+      deltaX = e.touches[0].clientX - startX;
+      const pct = (deltaX / viewportEl.offsetWidth) * 100;
+      trackEl.style.transform = `translateX(calc(-${index * 100}% + ${pct}%))`;
+    }, { passive: true });
+
+    viewportEl.addEventListener("touchend", () => {
+      if (!dragging) return;
+      dragging = false;
+      trackEl.style.transition = "transform 0.32s cubic-bezier(0.22, 1, 0.36, 1)";
+      if (deltaX < -42) goTo(index + 1);
+      else if (deltaX > 42) goTo(index - 1);
+      else goTo(index);
+    });
+
+    return { goTo };
+  }
+
+  const quickSwipe = bindSwipeCarousel(
+    document.getElementById("quick-tools-swipe"),
+    document.getElementById("quick-tools-track"),
+    2,
+    (idx) => {
+      document.querySelectorAll("#quick-tools-dots .dot").forEach((d, i) => d.classList.toggle("active", i === idx));
+    }
+  );
+  document.querySelectorAll("#quick-tools-dots .dot").forEach((d) => {
+    d.addEventListener("click", () => quickSwipe.goTo(Number(d.dataset.page)));
+  });
+
+  const profileSwipe = bindSwipeCarousel(
+    document.getElementById("profile-content-swipe"),
+    document.getElementById("profile-content-track"),
+    4,
+    (idx) => {
+      document.querySelectorAll("#profile-tabs-bar .ptab").forEach((b, i) => b.classList.toggle("active", i === idx));
+    }
+  );
+  document.querySelectorAll("#profile-tabs-bar .ptab").forEach((b) => {
+    b.addEventListener("click", () => profileSwipe.goTo(Number(b.dataset.ptab)));
+  });
+
+  // ---------------------------------------------------------
+  // 6. AUTHENTICATION, PASSWORD RECOVERY, QR & GUEST MODE
+  // ---------------------------------------------------------
+  let currentUser = SafeStorage.get("user", null);
+  let selectedOAuthProvider = "Google";
+  let selectedOAuthAccount = null;
+
+  async function hashPass(str) {
+    if (window.crypto && crypto.subtle) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+    return btoa(str);
+  }
+
+  function renderProfileState() {
+    const gate = document.getElementById("auth-gate-screen");
+    const dash = document.getElementById("profile-dashboard");
+    if (!currentUser) {
+      gate.classList.remove("hidden");
+      dash.classList.add("hidden");
+      return;
+    }
+    gate.classList.add("hidden");
+    dash.classList.remove("hidden");
+    document.getElementById("profile-handle-top").textContent = currentUser.handle || "@creator";
+    document.getElementById("profile-display-name").textContent = currentUser.name || "Creator";
+    document.getElementById("profile-bio-text").textContent = currentUser.bio || "Every Creator's Need";
+    document.getElementById("profile-provider-badge").textContent = currentUser.provider || "Email";
+    const avImg = document.getElementById("profile-avatar-img");
+    const avInit = document.getElementById("profile-avatar-initial");
+    if (currentUser.avatar) {
+      avImg.src = currentUser.avatar;
+      avImg.hidden = false;
+      avInit.hidden = true;
+    } else {
+      avImg.hidden = true;
+      avInit.hidden = false;
+      avInit.textContent = (currentUser.name || "H")[0].toUpperCase();
+    }
+    renderProfileFeeds();
+  }
+
+  function completeLogin(userObj) {
+    currentUser = userObj;
+    SafeStorage.set("user", currentUser);
+    renderProfileState();
+    showToast(`${t("welcome_back")}, ${currentUser.name}`);
+  }
+
+  document.getElementById("btn-to-signup").addEventListener("click", () => {
+    document.getElementById("form-login").classList.remove("active");
+    document.getElementById("form-signup").classList.add("active");
+  });
+  document.getElementById("btn-to-login").addEventListener("click", () => {
+    document.getElementById("form-signup").classList.remove("active");
+    document.getElementById("form-login").classList.add("active");
+  });
+
+  document.getElementById("login-identifier").addEventListener("input", (e) => {
+    document.getElementById("login-id-check").classList.toggle("visible", e.target.value.trim().length >= 4);
+  });
+  document.getElementById("signup-confirm").addEventListener("input", () => {
+    const p1 = document.getElementById("signup-password").value;
+    const p2 = document.getElementById("signup-confirm").value;
+    document.getElementById("signup-match-check").classList.toggle("visible", p1.length > 0 && p1 === p2);
+  });
+  document.querySelectorAll(".eye-toggle-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const inp = document.getElementById(btn.dataset.eye);
+      inp.type = inp.type === "password" ? "text" : "password";
+    });
+  });
+
+  // Forgot Password Flow
+  document.getElementById("btn-forgot-pass").addEventListener("click", () => {
+    document.getElementById("modal-forgot").classList.remove("hidden");
+  });
+  document.getElementById("btn-close-forgot").addEventListener("click", () => {
+    document.getElementById("modal-forgot").classList.add("hidden");
+  });
+  document.getElementById("btn-confirm-reset").addEventListener("click", async () => {
+    const id = document.getElementById("forgot-id-input").value.trim();
+    const np = document.getElementById("forgot-new-pass").value;
+    if (!id || !np) return;
+    const users = SafeStorage.get("accounts", {});
+    users[id] = { name: (users[id] && users[id].name) || id.split("@")[0], password: await hashPass(np) };
+    SafeStorage.set("accounts", users);
+    document.getElementById("modal-forgot").classList.add("hidden");
+    showToast(t("saved"));
+  });
+
+  // Login Submit
+  document.getElementById("form-login").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const id = document.getElementById("login-identifier").value.trim();
+    const pw = document.getElementById("login-password").value;
+    const users = SafeStorage.get("accounts", {});
+    const hashed = await hashPass(pw);
+    if (users[id] && users[id].password !== hashed) {
+      showToast("Invalid password");
+      return;
+    }
+    const name = users[id] ? users[id].name : id.split("@")[0];
+    completeLogin({
+      name,
+      handle: "@" + name.toLowerCase().replace(/[^a-z0-9]/g, ""),
+      email: id,
+      provider: "Email / Phone",
+      bio: "Every Creator's Need"
+    });
+  });
+
+  // Signup Submit
+  document.getElementById("form-signup").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = document.getElementById("signup-name").value.trim();
+    const id = document.getElementById("signup-identifier").value.trim();
+    const pw = document.getElementById("signup-password").value;
+    const cf = document.getElementById("signup-confirm").value;
+    if (pw !== cf) {
+      showToast("Passwords do not match");
+      return;
+    }
+    const users = SafeStorage.get("accounts", {});
+    users[id] = { name, password: await hashPass(pw) };
+    SafeStorage.set("accounts", users);
+    completeLogin({
+      name,
+      handle: "@" + name.toLowerCase().replace(/[^a-z0-9]/g, ""),
+      email: id,
+      provider: "Email / Phone",
+      bio: "Every Creator's Need"
+    });
+  });
+
+  // Guest Login
+  const enterGuest = () => {
+    completeLogin({
+      name: "Guest Creator",
+      handle: "@guest",
+      email: "guest@heptop.app",
+      provider: "Guest",
+      bio: "Every Creator's Need"
+    });
+  };
+  document.getElementById("btn-guest-login").addEventListener("click", enterGuest);
+  document.getElementById("btn-guest-login-2").addEventListener("click", enterGuest);
+
+  // Third-Party OAuth Permission Consent (Google, Facebook, Twitter)
+  const OAUTH_PRESETS = {
+    Google: [
+      { name: "Nitish Kumar", email: "nitish.creator@gmail.com" },
+      { name: "Heptop Official", email: "heptopyt@gmail.com" }
+    ],
+    Facebook: [{ name: "Nitish Creator", email: "nitish.fb@facebook.com" }],
+    Twitter: [{ name: "HeptopYT", email: "@HeptopYT" }]
+  };
+
+  document.querySelectorAll(".oauth-circle-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectedOAuthProvider = btn.dataset.provider;
+      document.getElementById("oauth-provider-name").textContent = selectedOAuthProvider;
+      const list = document.getElementById("oauth-account-list");
+      list.innerHTML = "";
+      const presets = OAUTH_PRESETS[selectedOAuthProvider] || [];
+      selectedOAuthAccount = presets[0] || null;
+      presets.forEach((acc, idx) => {
+        const div = document.createElement("div");
+        div.className = "oauth-acc-item" + (idx === 0 ? " selected" : "");
+        div.innerHTML = `<strong>${acc.name}</strong><small>${acc.email}</small>`;
+        div.addEventListener("click", () => {
+          selectedOAuthAccount = acc;
+          list.querySelectorAll(".oauth-acc-item").forEach((x) => x.classList.remove("selected"));
+          div.classList.add("selected");
+        });
+        list.appendChild(div);
+      });
+      document.getElementById("oauth-custom-email").value = "";
+      document.getElementById("modal-oauth").classList.remove("hidden");
+    });
+  });
+
+  document.getElementById("btn-close-oauth").addEventListener("click", () => document.getElementById("modal-oauth").classList.add("hidden"));
+  document.getElementById("btn-oauth-cancel").addEventListener("click", () => document.getElementById("modal-oauth").classList.add("hidden"));
+  document.getElementById("btn-oauth-allow").addEventListener("click", () => {
+    const customEmail = document.getElementById("oauth-custom-email").value.trim();
+    const chosen = customEmail
+      ? { name: customEmail.split("@")[0], email: customEmail }
+      : selectedOAuthAccount || { name: selectedOAuthProvider + " User", email: "user@heptop.app" };
+    document.getElementById("modal-oauth").classList.add("hidden");
+    completeLogin({
+      name: chosen.name,
+      handle: "@" + chosen.name.toLowerCase().replace(/[^a-z0-9]/g, ""),
+      email: chosen.email,
+      provider: selectedOAuthProvider,
+      bio: "Every Creator's Need"
+    });
+  });
+
+  // Avatar Upload, Profile Edit, QR Code Generator & Switch Account
+  document.getElementById("btn-change-avatar").addEventListener("click", () => {
+    document.getElementById("file-avatar-input").click();
+  });
+  document.getElementById("file-avatar-input").addEventListener("change", (e) => {
+    const f = e.target.files[0];
+    if (!f || !currentUser) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      currentUser.avatar = reader.result;
+      SafeStorage.set("user", currentUser);
+      renderProfileState();
+    };
+    reader.readAsDataURL(f);
+  });
+
+  document.getElementById("btn-switch-account").addEventListener("click", () => {
+    currentUser = null;
+    SafeStorage.set("user", null);
+    renderProfileState();
+  });
+
+  document.getElementById("btn-edit-profile").addEventListener("click", () => {
+    if (!currentUser) return;
+    const newName = prompt("Name:", currentUser.name);
+    if (newName && newName.trim()) {
+      currentUser.name = newName.trim();
+      currentUser.handle = "@" + currentUser.name.toLowerCase().replace(/[^a-z0-9]/g, "");
+      SafeStorage.set("user", currentUser);
+      renderProfileState();
+    }
+  });
+
+  document.getElementById("btn-profile-qr").addEventListener("click", () => {
+    const handle = (currentUser && currentUser.handle) || "@heptop";
+    document.getElementById("qr-handle-label").textContent = "heptop.app/" + handle;
+    const qCanvas = document.getElementById("qr-canvas");
+    const qCtx = qCanvas.getContext("2d");
+    qCtx.fillStyle = "#ffffff";
+    qCtx.fillRect(0, 0, 180, 180);
+    qCtx.fillStyle = "#0ea854";
+    for (let r = 0; r < 15; r++) {
+      for (let c = 0; c < 15; c++) {
+        if ((r * 7 + c * 13 + handle.length) % 3 === 0 || (r < 3 && c < 3) || (r < 3 && c > 11) || (r > 11 && c < 3)) {
+          qCtx.fillRect(15 + c * 10, 15 + r * 10, 8, 8);
+        }
+      }
+    }
+    document.getElementById("modal-qr").classList.remove("hidden");
+  });
+  document.getElementById("btn-close-qr").addEventListener("click", () => document.getElementById("modal-qr").classList.add("hidden"));
+  document.getElementById("btn-copy-qr-link").addEventListener("click", () => {
+    const link = "https://" + document.getElementById("qr-handle-label").textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(link).catch(() => {});
+    showToast(t("saved"));
+  });
+
+  // ---------------------------------------------------------
+  // 7. NAVIGATION, TEMPLATES, DRAFTS & SETTINGS
+  // ---------------------------------------------------------
+  document.querySelectorAll("#main-bottom-nav .nav-item").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".app-view").forEach((v) => v.classList.remove("active"));
+      document.getElementById(btn.dataset.view).classList.add("active");
+      document.querySelectorAll("#main-bottom-nav .nav-item").forEach((n) => n.classList.remove("active"));
+      btn.classList.add("active");
+    });
+  });
+
+  const TEMPLATES_DATA = [
+    { id: "t1", name: "Emerald Beat", cat: "beat", ratio: "9:16", dur: "0:15", filter: "f_emerald" },
+    { id: "t2", name: "Cinema Vlog", cat: "vlog", ratio: "16:9", dur: "0:30", filter: "f_cinema" },
+    { id: "t3", name: "Neon Gaming", cat: "gaming", ratio: "16:9", dur: "0:12", filter: "f_cyber" },
+    { id: "t4", name: "Reel Flash", cat: "reels", ratio: "9:16", dur: "0:10", filter: "f_vivid" },
+    { id: "t5", name: "Golden Hour", cat: "cinematic", ratio: "16:9", dur: "0:20", filter: "f_warm" },
+    { id: "t6", name: "Noir Cut", cat: "reels", ratio: "9:16", dur: "0:14", filter: "f_noir" }
+  ];
+
+  function renderTemplates(cat = "all", query = "") {
+    const grid = document.getElementById("templates-grid");
+    grid.innerHTML = "";
+    TEMPLATES_DATA.filter((item) => {
+      const mCat = cat === "all" || item.cat === cat;
+      const mQ = item.name.toLowerCase().includes(query.toLowerCase());
+      return mCat && mQ;
+    }).forEach((tpl) => {
+      const card = document.createElement("div");
+      card.className = "tpl-card";
+      card.innerHTML = `
+        <div class="tpl-preview-box">${tpl.name} · ${tpl.ratio}</div>
+        <div class="tpl-footer">
+          <span>${tpl.dur}</span>
+          <button class="emerald-pill-btn sm glow-btn" style="width:auto;height:28px;font-size:11px;">Use</button>
+        </div>
+      `;
+      card.querySelector("button").addEventListener("click", () => {
+        openEditorWorkspace("video", { filter: tpl.filter, ratio: tpl.ratio, title: tpl.name });
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  document.querySelectorAll("#template-cat-strip .cat-pill").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      document.querySelectorAll("#template-cat-strip .cat-pill").forEach((p) => p.classList.remove("active"));
+      pill.classList.add("active");
+      renderTemplates(pill.dataset.tcat, document.getElementById("template-search").value);
+    });
+  });
+  document.getElementById("template-search").addEventListener("input", (e) => {
+    const activeCat = document.querySelector("#template-cat-strip .cat-pill.active")?.dataset.tcat || "all";
+    renderTemplates(activeCat, e.target.value);
+  });
+
+  function renderDrafts(filter = "all") {
+    const list = document.getElementById("drafts-list");
+    const drafts = SafeStorage.get("drafts", [
+      { id: "d1", title: "Heptop Intro", type: "video", ratio: "16:9", filter: "f_emerald" },
+      { id: "d2", title: "Thumbnail FX", type: "photo", ratio: "16:9", filter: "f_vivid" }
+    ]);
+    list.innerHTML = "";
+    drafts.filter((d) => filter === "all" || d.type === filter).forEach((d) => {
+      const el = document.createElement("div");
+      el.className = "draft-card";
+      el.innerHTML = `
+        <div class="draft-thumb">${d.type.toUpperCase()} · ${d.ratio}</div>
+        <div class="draft-meta">
+          <span>${d.title}</span>
+          <button class="glass-pill-xs glow-btn">Open</button>
+        </div>
+      `;
+      el.querySelector("button").addEventListener("click", () => openEditorWorkspace(d.type, d));
+      list.appendChild(el);
+    });
+  }
+
+  document.querySelectorAll("#draft-filter-tabs .mini-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll("#draft-filter-tabs .mini-tab").forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+      renderDrafts(tab.dataset.draftFilter);
+    });
+  });
+
+  function renderProfileFeeds() {
+    const drafts = SafeStorage.get("drafts", []);
+    document.getElementById("stat-posts").textContent = drafts.length;
+    ["feed-videos", "feed-shorts", "feed-posts", "feed-templates"].forEach((id) => {
+      const box = document.getElementById(id);
+      box.innerHTML = "";
+      drafts.forEach((d) => {
+        const card = document.createElement("div");
+        card.className = "draft-card";
+        card.innerHTML = `<div class="draft-thumb">${d.title}</div><div class="draft-meta"><span>${d.ratio}</span></div>`;
+        box.appendChild(card);
+      });
+    });
+  }
+
+  const openSettings = () => document.getElementById("modal-settings").classList.remove("hidden");
+  document.getElementById("btn-open-settings").addEventListener("click", openSettings);
+  document.getElementById("btn-profile-settings").addEventListener("click", openSettings);
+  document.getElementById("btn-close-settings").addEventListener("click", () => document.getElementById("modal-settings").classList.add("hidden"));
+
+  document.querySelectorAll("#seg-theme .seg-btn").forEach((b) => b.addEventListener("click", () => applyTheme(b.dataset.themeVal)));
+  document.querySelectorAll("#seg-orientation .seg-btn").forEach((b) => b.addEventListener("click", () => applyOrientation(b.dataset.orientVal)));
+
+  const langSelect = document.getElementById("select-language");
+  langSelect.value = currentLang;
+  langSelect.addEventListener("change", (e) => {
+    currentLang = e.target.value;
+    SafeStorage.set("lang", currentLang);
+    applyTranslations();
+    showToast(langSelect.options[langSelect.selectedIndex].text);
+  });
+
+  document.getElementById("btn-clear-cache").addEventListener("click", () => {
+    document.getElementById("cache-size-label").textContent = "0.0 MB";
+    showToast(t("saved"));
+  });
+
+  document.getElementById("btn-send-feedback").addEventListener("click", () => {
+    const txt = document.getElementById("feedback-input").value.trim();
+    if (!txt) return;
+    document.getElementById("feedback-input").value = "";
+    showToast(t("saved"));
+  });
+
+  // ---------------------------------------------------------
+  // 8. FULL-FEATURED MULTI-TRACK ENGINE (REAL VIDEO + IMAGE + FX + UNDO/REDO)
+  // ---------------------------------------------------------
+  const mainVideoEl = document.getElementById("hidden-main-video");
+  const pipVideoEl = document.getElementById("hidden-pip-video");
+  const audioPlayerEl = document.getElementById("hidden-audio-player");
+
+  const defaultAdjust = () => ({ a_bright: 0, a_contrast: 0, a_sat: 0, a_temp: 0, a_sharp: 0, a_vignette: 0, a_fade: 0, a_hue: 0 });
+
+  const studio = {
+    mode: "video",
+    playing: false,
+    muted: false,
+    currentTime: 0,
+    duration: 5,
+    ratio: "16:9",
+    activeTool: null,
+    selectedClipId: "c1",
+    clips: [
+      { id: "c1", name: "Clip 01", dur: 5, speed: 1, filter: "f_none", adjust: defaultAdjust(), anim: "None", beauty: 0, chroma: false, mask: "None", crop: 100, bg: "#090d16", mediaType: "none", mediaUrl: null, imgObj: null }
+    ],
+    textLayers: [],
+    audioLayers: [],
+    overlayLayers: [],
+    history: [],
+    future: []
+  };
+
+  function saveSnapshot() {
+    const snap = JSON.stringify({
+      clips: studio.clips.map((c) => ({ ...c, imgObj: null })),
+      textLayers: studio.textLayers,
+      audioLayers: studio.audioLayers,
+      overlayLayers: studio.overlayLayers.map((o) => ({ ...o, imgObj: null }))
+    });
+    studio.history.push(snap);
+    if (studio.history.length > 25) studio.history.shift();
+    studio.future = [];
+  }
+
+  function restoreSnapshot(snapStr) {
+    const data = JSON.parse(snapStr);
+    studio.clips = data.clips;
+    studio.textLayers = data.textLayers;
+    studio.audioLayers = data.audioLayers;
+    studio.overlayLayers = data.overlayLayers;
+    studio.clips.forEach((c) => {
+      if (c.mediaType === "image" && c.mediaUrl) {
+        const im = new Image();
+        im.onload = () => { c.imgObj = im; renderCanvasFrame(); };
+        im.src = c.mediaUrl;
+      }
+    });
+    renderTimeline();
+    renderCanvasFrame();
+  }
+
+  const doUndo = () => {
+    if (!studio.history.length) return;
+    studio.future.push(JSON.stringify({ clips: studio.clips.map((c) => ({ ...c, imgObj: null })), textLayers: studio.textLayers, audioLayers: studio.audioLayers, overlayLayers: [] }));
+    restoreSnapshot(studio.history.pop());
+    showToast("Undo");
+  };
+  const doRedo = () => {
+    if (!studio.future.length) return;
+    studio.history.push(JSON.stringify({ clips: studio.clips.map((c) => ({ ...c, imgObj: null })), textLayers: studio.textLayers, audioLayers: studio.audioLayers, overlayLayers: [] }));
+    restoreSnapshot(studio.future.pop());
+    showToast("Redo");
+  };
+
+  document.getElementById("btn-undo").addEventListener("click", doUndo);
+  document.getElementById("btn-redo").addEventListener("click", doRedo);
+  document.getElementById("btn-undo-ls").addEventListener("click", doUndo);
+  document.getElementById("btn-redo-ls").addEventListener("click", doRedo);
+
+  const DOCK_TOOLS = [
+    { id: "t_split", icon: "✂" }, { id: "t_speed", icon: "⚡" }, { id: "t_filter", icon: "◐" },
+    { id: "t_adjust", icon: "☰" }, { id: "t_fx", icon: "✦" }, { id: "t_text", icon: "T" },
+    { id: "t_audio", icon: "♪" }, { id: "t_pip", icon: "⧉" }, { id: "t_cutout", icon: "✂" },
+    { id: "t_beauty", icon: "✧" }, { id: "t_anim", icon: "◈" }, { id: "t_crop", icon: "⊞" },
+    { id: "t_mask", icon: "◯" }, { id: "t_draw", icon: "✎" }, { id: "t_chroma", icon: "▣" },
+    { id: "t_trans", icon: "⇄" }, { id: "t_bg", icon: "▦" }, { id: "t_freeze", icon: "❄" },
+    { id: "t_reverse", icon: "↺" }, { id: "t_dup", icon: "❐" }, { id: "t_del", icon: "🗑" }
+  ];
+
+  function renderDockTools() {
+    const list = document.getElementById("dock-tools-list");
+    list.innerHTML = "";
+    DOCK_TOOLS.forEach((tool) => {
+      const btn = document.createElement("button");
+      btn.className = "dock-tool-btn glow-btn";
+      btn.innerHTML = `<span style="font-size:15px;color:var(--emerald-1);font-weight:800;">${tool.icon}</span><span>${t(tool.id)}</span>`;
+      btn.addEventListener("click", () => handleDockToolClick(tool.id));
+      list.appendChild(btn);
+    });
+  }
+
+  function getActiveClip() {
+    return studio.clips.find((c) => c.id === studio.selectedClipId) || studio.clips[0];
+  }
+
+  function syncActiveVideoSource() {
+    const clip = getActiveClip();
+    if (clip && clip.mediaType === "video" && clip.mediaUrl && mainVideoEl.src !== clip.mediaUrl) {
+      mainVideoEl.src = clip.mediaUrl;
+      mainVideoEl.playbackRate = clip.speed || 1;
+    }
+  }
+
+  function renderTimeline() {
+    const mainBox = document.getElementById("clips-main");
+    const pipBox = document.getElementById("clips-overlay");
+    const txtBox = document.getElementById("clips-text");
+    const audBox = document.getElementById("clips-audio");
+    mainBox.innerHTML = "";
+    pipBox.innerHTML = "";
+    txtBox.innerHTML = "";
+    audBox.innerHTML = "";
+
+    let totalDur = 0;
+    studio.clips.forEach((c) => {
+      totalDur += c.dur / (c.speed || 1);
+      const el = document.createElement("div");
+      el.className = "clip-block" + (c.id === studio.selectedClipId ? " selected" : "");
+      el.style.width = Math.max(78, (c.dur / (c.speed || 1)) * 28) + "px";
+      el.textContent = `${c.name} (${c.speed}x)`;
+      el.addEventListener("click", () => {
+        studio.selectedClipId = c.id;
+        syncActiveVideoSource();
+        renderTimeline();
+        renderCanvasFrame();
+      });
+      mainBox.appendChild(el);
+    });
+
+    studio.overlayLayers.forEach((o) => {
+      const el = document.createElement("div");
+      el.className = "clip-block";
+      el.textContent = o.name;
+      pipBox.appendChild(el);
+    });
+
+    studio.textLayers.forEach((tx) => {
+      const el = document.createElement("div");
+      el.className = "clip-block";
+      el.textContent = tx.text;
+      txtBox.appendChild(el);
+    });
+
+    studio.audioLayers.forEach((au) => {
+      const el = document.createElement("div");
+      el.className = "clip-block";
+      el.textContent = au.name;
+      audBox.appendChild(el);
+    });
+
+    studio.duration = Math.max(2, totalDur);
+    updateTimecodeUI();
+  }
+
+  function updateTimecodeUI() {
+    const fmt = (sec) => {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(Math.floor(sec % 60)).padStart(2, "0");
+      const ms = String(Math.floor((sec % 1) * 100)).padStart(2, "0");
+      return `${m}:${s}.${ms}`;
+    };
+    document.getElementById("timecode-display").textContent = `${fmt(studio.currentTime)} / ${fmt(studio.duration)}`;
+    const pct = studio.duration > 0 ? (studio.currentTime / studio.duration) : 0;
+    document.getElementById("timeline-playhead").style.left = (48 + pct * 220) + "px";
+  }
+
+  function buildFilterString(clip) {
+    const a = clip.adjust;
+    let f = `brightness(${100 + a.a_bright}%) contrast(${100 + a.a_contrast}%) saturate(${100 + a.a_sat}%) hue-rotate(${a.a_hue}deg)`;
+    if (a.a_temp > 0) f += ` sepia(${a.a_temp * 0.5}%)`;
+    if (clip.beauty > 0) f += ` blur(${(clip.beauty * 0.012).toFixed(2)}px)`;
+    const map = {
+      f_emerald: " saturate(135%) hue-rotate(18deg) contrast(108%)",
+      f_cinema: " contrast(122%) saturate(88%) sepia(14%)",
+      f_vivid: " saturate(155%) contrast(112%)",
+      f_noir: " grayscale(100%) contrast(130%)",
+      f_warm: " sepia(32%) saturate(125%)",
+      f_cool: " hue-rotate(190deg) saturate(110%)",
+      f_cyber: " hue-rotate(275deg) saturate(165%) contrast(120%)",
+      f_vintage: " sepia(48%) contrast(92%) brightness(104%)",
+      f_hdr: " contrast(135%) saturate(130%)"
+    };
+    return f + (map[clip.filter] || "");
+  }
+
+  function renderCanvasFrame() {
+    const canvas = document.getElementById("studio-canvas");
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width;
+    const h = canvas.height;
+    const clip = getActiveClip();
+    if (!clip) return;
+
+    ctx.save();
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = clip.bg || "#090d16";
+    ctx.fillRect(0, 0, w, h);
+
+    // Mask clipping
+    if (clip.mask === "Circle") {
+      ctx.beginPath();
+      ctx.arc(w / 2, h / 2, Math.min(w, h) * 0.42, 0, Math.PI * 2);
+      ctx.clip();
+    }
+
+    ctx.filter = buildFilterString(clip);
+    const scale = (clip.crop || 100) / 100;
+    const dw = w * scale;
+    const dh = h * scale;
+    const dx = (w - dw) / 2;
+    const dy = (h - dh) / 2;
+
+    if (clip.mediaType === "video" && mainVideoEl.readyState >= 2) {
+      ctx.drawImage(mainVideoEl, dx, dy, dw, dh);
+    } else if (clip.mediaType === "image" && clip.imgObj) {
+      ctx.drawImage(clip.imgObj, dx, dy, dw, dh);
+    } else {
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#102820");
+      grad.addColorStop(0.5, "#16d46b");
+      grad.addColorStop(1, "#0b1324");
+      ctx.fillStyle = grad;
+      ctx.fillRect(dx, dy, dw, dh);
+
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      ctx.font = "800 54px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Heptop", w / 2, h / 2 - 10);
+      ctx.font = "500 22px sans-serif";
+      ctx.fillStyle = "rgba(255,255,255,0.78)";
+      ctx.fillText(`${clip.name} · ${t(clip.filter)}`, w / 2, h / 2 + 34);
+    }
+    ctx.restore();
+
+    // Render PIP Overlay Layer
+    studio.overlayLayers.forEach((ov, idx) => {
+      if (ov.imgObj) {
+        ctx.save();
+        ctx.drawImage(ov.imgObj, w * 0.62 - idx * 30, h * 0.12 + idx * 30, w * 0.30, h * 0.30);
+        ctx.restore();
+      }
+    });
+
+    // Render Text Layers
+    studio.textLayers.forEach((tx, idx) => {
+      ctx.save();
+      ctx.font = `700 ${tx.size || 52}px ${tx.font || "sans-serif"}`;
+      ctx.fillStyle = tx.color || "#ffffff";
+      ctx.textAlign = "center";
+      ctx.shadowColor = "rgba(0,0,0,0.65)";
+      ctx.shadowBlur = 12;
+      ctx.fillText(tx.text, w / 2, (tx.y || h * 0.78) - idx * 54);
+      ctx.restore();
+    });
+
+    // Auto Ending Card if enabled
+    if (document.getElementById("chk-ending").checked && studio.currentTime >= studio.duration - 0.8) {
+      ctx.save();
+      ctx.fillStyle = "rgba(11, 15, 27, 0.88)";
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#16d46b";
+      ctx.font = "800 46px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Heptop", w / 2, h / 2);
+      ctx.restore();
+    }
+  }
+
+  // Real-time Playback Loop
+  let lastTick = 0;
+  function playbackLoop(ts) {
+    if (studio.playing) {
+      if (!lastTick) lastTick = ts;
+      const dt = (ts - lastTick) / 1000;
+      lastTick = ts;
+      studio.currentTime += dt;
+      if (studio.currentTime >= studio.duration) {
+        studio.currentTime = 0;
+        if (mainVideoEl.src) mainVideoEl.currentTime = 0;
+      }
+      updateTimecodeUI();
+      renderCanvasFrame();
+    } else {
+      lastTick = 0;
+    }
+    requestAnimationFrame(playbackLoop);
+  }
+  requestAnimationFrame(playbackLoop);
+
+  document.getElementById("btn-play-pause").addEventListener("click", () => {
+    studio.playing = !studio.playing;
+    document.getElementById("btn-play-pause").textContent = studio.playing ? "❚❚" : "▶";
+    if (studio.playing) {
+      if (mainVideoEl.src) mainVideoEl.play().catch(() => {});
+      if (audioPlayerEl.src && !studio.muted) audioPlayerEl.play().catch(() => {});
+    } else {
+      mainVideoEl.pause();
+      audioPlayerEl.pause();
+    }
+  });
+
+  // Transport Controls: Prev/Next Frame, Fullscreen, Mute, Capture
+  document.getElementById("btn-prev-frame").addEventListener("click", () => {
+    studio.currentTime = Math.max(0, studio.currentTime - 0.2);
+    if (mainVideoEl.src) mainVideoEl.currentTime = studio.currentTime;
+    updateTimecodeUI();
+    renderCanvasFrame();
+  });
+  document.getElementById("btn-next-frame").addEventListener("click", () => {
+    studio.currentTime = Math.min(studio.duration, studio.currentTime + 0.2);
+    if (mainVideoEl.src) mainVideoEl.currentTime = studio.currentTime;
+    updateTimecodeUI();
+    renderCanvasFrame();
+  });
+  document.getElementById("btn-fullscreen-preview").addEventListener("click", () => {
+    document.getElementById("timeline-container").classList.toggle("hidden");
+    document.getElementById("editor-bottom-dock").classList.toggle("hidden");
+  });
+  document.getElementById("btn-mute-main").addEventListener("click", (e) => {
+    studio.muted = !studio.muted;
+    mainVideoEl.muted = true;
+    audioPlayerEl.muted = studio.muted;
+    e.target.classList.toggle("muted", studio.muted);
+    e.target.textContent = studio.muted ? "🔇" : "🔊";
+  });
+  document.getElementById("btn-capture-ls").addEventListener("click", () => {
+    const link = document.createElement("a");
+    link.download = `Heptop_Frame_${Date.now()}.png`;
+    link.href = document.getElementById("studio-canvas").toDataURL("image/png");
+    link.click();
+    showToast(t("saved"));
+  });
+
+  // Landscape Radial Wheel
+  document.querySelectorAll("[data-radial]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const act = btn.dataset.radial;
+      if (act === "media") document.getElementById("file-video-input").click();
+      else if (act === "overlay") document.getElementById("file-overlay-input").click();
+      else if (act === "audio") openStudioTool("t_audio");
+      else if (act === "text") openStudioTool("t_text");
+      else if (act === "cutout") openStudioTool("t_cutout");
+    });
+  });
+
+  // All 21 Bottom Dock Tools Handler
+  function handleDockToolClick(toolId) {
+    const clip = getActiveClip();
+    if (!clip) return;
+
+    if (toolId === "t_split") {
+      saveSnapshot();
+      const half = Math.max(1, +(clip.dur / 2).toFixed(1));
+      clip.dur = half;
+      studio.clips.push({ ...JSON.parse(JSON.stringify(clip)), id: "c" + Date.now(), name: clip.name + " B", imgObj: clip.imgObj });
+      renderTimeline();
+      showToast(t("t_split"));
+      return;
+    }
+    if (toolId === "t_dup") {
+      saveSnapshot();
+      studio.clips.push({ ...JSON.parse(JSON.stringify(clip)), id: "c" + Date.now(), name: clip.name + " Copy", imgObj: clip.imgObj });
+      renderTimeline();
+      showToast(t("t_dup"));
+      return;
+    }
+    if (toolId === "t_del") {
+      if (studio.clips.length > 1) {
+        saveSnapshot();
+        studio.clips = studio.clips.filter((c) => c.id !== clip.id);
+        studio.selectedClipId = studio.clips[0].id;
+        renderTimeline();
+        renderCanvasFrame();
+      }
+      return;
+    }
+    if (toolId === "t_freeze") {
+      saveSnapshot();
+      studio.clips.push({ ...JSON.parse(JSON.stringify(clip)), id: "c" + Date.now(), name: "Freeze 3s", dur: 3, speed: 1, imgObj: clip.imgObj });
+      renderTimeline();
+      showToast(t("t_freeze"));
+      return;
+    }
+    if (toolId === "t_reverse") {
+      saveSnapshot();
+      clip.name = clip.name.includes("REV") ? clip.name.replace(" REV", "") : clip.name + " REV";
+      renderTimeline();
+      showToast(t("t_reverse"));
+      return;
+    }
+    if (toolId === "t_draw") {
+      document.getElementById("handwriting-pad").classList.remove("hidden");
+      document.getElementById("graffiti-canvas").classList.add("drawing-active");
+      return;
+    }
+    if (toolId === "t_pip") {
+      document.getElementById("file-overlay-input").click();
+      return;
+    }
+
+    openStudioTool(toolId);
+  }
+
+  // Contextual Sub-Tool Drawer (With Interactive Tab Switching & Swipe)
+  function openStudioTool(toolId) {
+    studio.activeTool = toolId;
+    const drawer = document.getElementById("tool-drawer");
+    const title = document.getElementById("drawer-title");
+    const tabs = document.getElementById("drawer-tabs");
+    const body = document.getElementById("drawer-body");
+    const clip = getActiveClip();
+
+    title.textContent = t(toolId);
+    tabs.innerHTML = "";
+    body.innerHTML = "";
+    drawer.classList.remove("hidden");
+
+    const buildChips = (items, currentVal, onSelect) => {
+      const row = document.createElement("div");
+      row.className = "chip-grid";
+      items.forEach((it) => {
+        const label = it.startsWith("f_") ? t(it) : it;
+        const chip = document.createElement("button");
+        chip.className = "fx-chip glow-btn" + (currentVal === it ? " active" : "");
+        chip.textContent = label;
+        chip.addEventListener("click", () => {
+          saveSnapshot();
+          row.querySelectorAll(".fx-chip").forEach((x) => x.classList.remove("active"));
+          chip.classList.add("active");
+          onSelect(it);
+        });
+        row.appendChild(chip);
+      });
+      return row;
+    };
+
+    if (toolId === "t_filter") {
+      const filters = ["f_none", "f_emerald", "f_cinema", "f_vivid", "f_noir", "f_warm", "f_cool", "f_cyber", "f_vintage", "f_hdr"];
+      body.appendChild(buildChips(filters, clip.filter, (fk) => {
+        clip.filter = fk;
+        renderCanvasFrame();
+      }));
+    } else if (toolId === "t_adjust") {
+      const params = ["a_bright", "a_contrast", "a_sat", "a_temp", "a_sharp", "a_vignette", "a_fade", "a_hue"];
+      params.forEach((pk) => {
+        const wrap = document.createElement("div");
+        wrap.className = "setting-group";
+        wrap.innerHTML = `<span class="setting-label">${t(pk)}: <b>${clip.adjust[pk]}</b></span>
+          <input type="range" min="-100" max="100" value="${clip.adjust[pk]}" class="emerald-range" />`;
+        wrap.querySelector("input").addEventListener("input", (e) => {
+          clip.adjust[pk] = Number(e.target.value);
+          wrap.querySelector("b").textContent = e.target.value;
+          renderCanvasFrame();
+        });
+        body.appendChild(wrap);
+      });
+    } else if (toolId === "t_speed") {
+      const renderSpeedTab = (mode) => {
+        body.innerHTML = mode === "reg"
+          ? `<div class="setting-group"><span class="setting-label">${t("t_speed")}: <b>${clip.speed}x</b></span>
+             <input type="range" min="0.2" max="5" step="0.1" value="${clip.speed}" class="emerald-range" /></div>`
+          : "";
+        if (mode === "reg") {
+          body.querySelector("input").addEventListener("input", (e) => {
+            clip.speed = Number(e.target.value);
+            if (mainVideoEl.src) mainVideoEl.playbackRate = clip.speed;
+            body.querySelector("b").textContent = clip.speed + "x";
+            renderTimeline();
+          });
+        } else {
+          body.appendChild(buildChips(["Montage", "Hero", "Bullet", "Jump Cut", "Flash"], "Montage", (preset) => {
+            clip.speed = preset === "Bullet" ? 0.5 : 1.8;
+            renderTimeline();
+          }));
+        }
+      };
+      tabs.innerHTML = `<button class="dtab-btn active glow-btn">${t("tab_regular")}</button><button class="dtab-btn glow-btn">${t("tab_curve")}</button>`;
+      const btns = tabs.querySelectorAll(".dtab-btn");
+      btns[0].addEventListener("click", () => { btns[0].classList.add("active"); btns[1].classList.remove("active"); renderSpeedTab("reg"); });
+      btns[1].addEventListener("click", () => { btns[1].classList.add("active"); btns[0].classList.remove("active"); renderSpeedTab("curve"); });
+      renderSpeedTab("reg");
+    } else if (toolId === "t_text") {
+      body.innerHTML = `
+        <div class="glass-pill-field sm"><input type="text" id="new-text-val" placeholder="Enter text..." value="Heptop" /></div>
+        <div class="chip-grid">
+          <button class="fx-chip active glow-btn" data-font="sans-serif">Modern</button>
+          <button class="fx-chip glow-btn" data-font="Impact">Bold</button>
+          <button class="fx-chip glow-btn" data-font="cursive">Script</button>
+          <button class="fx-chip glow-btn" data-font="monospace">Mono</button>
+        </div>
+        <button class="emerald-pill-btn sm glow-btn" id="btn-add-text-layer">+ ${t("t_text")}</button>
+      `;
+      let pickedFont = "sans-serif";
+      body.querySelectorAll(".fx-chip").forEach((c) => {
+        c.addEventListener("click", () => {
+          body.querySelectorAll(".fx-chip").forEach((x) => x.classList.remove("active"));
+          c.classList.add("active");
+          pickedFont = c.dataset.font;
+        });
+      });
+      body.querySelector("#btn-add-text-layer").addEventListener("click", () => {
+        saveSnapshot();
+        const val = body.querySelector("#new-text-val").value.trim() || "Heptop";
+        studio.textLayers.push({ text: val, font: pickedFont, color: "#ffffff", size: 52 });
+        renderTimeline();
+        renderCanvasFrame();
+        showToast(t("t_text"));
+      });
+    } else if (toolId === "t_beauty") {
+      tabs.innerHTML = `<button class="dtab-btn active glow-btn">${t("tab_beauty")}</button><button class="dtab-btn glow-btn">${t("tab_makeup")}</button><button class="dtab-btn glow-btn">${t("tab_body")}</button>`;
+      tabs.querySelectorAll(".dtab-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          tabs.querySelectorAll(".dtab-btn").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+        });
+      });
+      body.innerHTML = `<div class="setting-group"><span class="setting-label">${t("t_beauty")}: <b>${clip.beauty}%</b></span>
+        <input type="range" min="0" max="100" value="${clip.beauty}" class="emerald-range" /></div>`;
+      body.querySelector("input").addEventListener("input", (e) => {
+        clip.beauty = Number(e.target.value);
+        body.querySelector("b").textContent = clip.beauty + "%";
+        renderCanvasFrame();
+      });
+    } else if (toolId === "t_anim" || toolId === "t_fx" || toolId === "t_trans") {
+      tabs.innerHTML = `<button class="dtab-btn active glow-btn">${t("tab_in")}</button><button class="dtab-btn glow-btn">${t("tab_out")}</button><button class="dtab-btn glow-btn">${t("tab_combo")}</button>`;
+      tabs.querySelectorAll(".dtab-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          tabs.querySelectorAll(".dtab-btn").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+        });
+      });
+      body.appendChild(buildChips(["Fade", "Zoom In", "Slide Left", "Glitch", "Emerald Pulse", "Spin", "Shake"], clip.anim, (it) => {
+        clip.anim = it;
+        showToast(it);
+      }));
+    } else if (toolId === "t_crop") {
+      body.innerHTML = `<div class="setting-group"><span class="setting-label">${t("t_crop")}: <b>${clip.crop}%</b></span>
+        <input type="range" min="50" max="150" value="${clip.crop}" class="emerald-range" /></div>`;
+      body.querySelector("input").addEventListener("input", (e) => {
+        clip.crop = Number(e.target.value);
+        body.querySelector("b").textContent = clip.crop + "%";
+        renderCanvasFrame();
+      });
+    } else if (toolId === "t_mask") {
+      body.appendChild(buildChips(["None", "Circle", "Split", "Filmstrip"], clip.mask, (m) => {
+        clip.mask = m;
+        renderCanvasFrame();
+      }));
+    } else if (toolId === "t_bg") {
+      body.appendChild(buildChips(["#090d16", "#16d46b", "#ffffff", "#1e293b", "#3b0764"], clip.bg, (col) => {
+        clip.bg = col;
+        renderCanvasFrame();
+      }));
+    } else if (toolId === "t_audio") {
+      tabs.innerHTML = `<button class="dtab-btn active glow-btn">${t("tab_voice")}</button><button class="dtab-btn glow-btn">${t("tab_denoise")}</button>`;
+      tabs.querySelectorAll(".dtab-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          tabs.querySelectorAll(".dtab-btn").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+        });
+      });
+      body.appendChild(buildChips(["Original", "Deep", "Chipmunk", "Robot", "Studio"], "Original", (fx) => showToast(fx)));
+      const pickBtn = document.createElement("button");
+      pickBtn.className = "emerald-pill-btn sm glow-btn";
+      pickBtn.textContent = "+ " + t("t_audio");
+      pickBtn.addEventListener("click", () => document.getElementById("file-audio-input").click());
+      body.appendChild(pickBtn);
+    } else {
+      body.appendChild(buildChips(["Auto Cutout", "Chroma Key", "Soft Edge"], "Auto Cutout", (m) => {
+        clip.mask = m === "Auto Cutout" ? "Circle" : "None";
+        renderCanvasFrame();
+        showToast(m);
+      }));
+    }
+  }
+
+  // Swipe Left/Right inside Drawer Body to switch Drawer Tabs
+  (() => {
+    const dBody = document.getElementById("drawer-body");
+    let sx = 0;
+    dBody.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
+    dBody.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) < 55) return;
+      const tabBtns = Array.from(document.querySelectorAll("#drawer-tabs .dtab-btn"));
+      if (tabBtns.length < 2) return;
+      const curIdx = tabBtns.findIndex((b) => b.classList.contains("active"));
+      const nextIdx = dx < 0 ? Math.min(tabBtns.length - 1, curIdx + 1) : Math.max(0, curIdx - 1);
+      if (nextIdx !== curIdx) tabBtns[nextIdx].click();
+    });
+  })();
+
+  document.getElementById("btn-drawer-done").addEventListener("click", () => {
+    document.getElementById("tool-drawer").classList.add("hidden");
+    studio.activeTool = null;
+  });
+
+  // Handwriting / Graffiti Pad
+  (() => {
+    const gCanvas = document.getElementById("graffiti-canvas");
+    const gCtx = gCanvas.getContext("2d");
+    let drawing = false;
+    let erasing = false;
+
+    gCanvas.addEventListener("pointerdown", (e) => {
+      drawing = true;
+      const rect = gCanvas.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * gCanvas.width;
+      const y = ((e.clientY - rect.top) / rect.height) * gCanvas.height;
+      gCtx.beginPath();
+      gCtx.moveTo(x, y);
+    });
+
+    gCanvas.addEventListener("pointermove", (e) => {
+      if (!drawing) return;
+      const rect = gCanvas.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * gCanvas.width;
+      const y = ((e.clientY - rect.top) / rect.height) * gCanvas.height;
+      gCtx.globalCompositeOperation = erasing ? "destination-out" : "source-over";
+      gCtx.strokeStyle = document.getElementById("graffiti-color").value;
+      gCtx.lineWidth = Number(document.getElementById("graffiti-size").value) * 2;
+      gCtx.lineCap = "round";
+      gCtx.lineTo(x, y);
+      gCtx.stroke();
+    });
+
+    window.addEventListener("pointerup", () => { drawing = false; });
+
+    document.getElementById("btn-graffiti-eraser").addEventListener("click", () => { erasing = !erasing; });
+    document.getElementById("btn-graffiti-undo").addEventListener("click", () => gCtx.clearRect(0, 0, gCanvas.width, gCanvas.height));
+    document.getElementById("btn-graffiti-done").addEventListener("click", () => {
+      document.getElementById("handwriting-pad").classList.add("hidden");
+      gCanvas.classList.remove("drawing-active");
+    });
+  })();
+
+  // Native File Loaders (Real Video + Photo + Audio + PIP Overlay)
+  function handleMediaFiles(files) {
+    if (!files || !files.length) return;
+    saveSnapshot();
+    Array.from(files).forEach((file, idx) => {
+      const url = URL.createObjectURL(file);
+      const isVid = file.type.startsWith("video/");
+      if (isVid) {
+        const clipObj = {
+          id: "c" + Date.now() + idx,
+          name: file.name.slice(0, 12),
+          dur: 6,
+          speed: 1,
+          filter: "f_none",
+          adjust: defaultAdjust(),
+          anim: "None",
+          beauty: 0,
+          mask: "None",
+          crop: 100,
+          bg: "#090d16",
+          mediaType: "video",
+          mediaUrl: url,
+          imgObj: null
+        };
+        if (idx === 0 && studio.clips.length === 1 && studio.clips[0].mediaType === "none") {
+          studio.clips[0] = clipObj;
+          studio.selectedClipId = clipObj.id;
+        } else {
+          studio.clips.push(clipObj);
+        }
+        mainVideoEl.src = url;
+        mainVideoEl.onloadedmetadata = () => {
+          clipObj.dur = Math.max(2, Math.round(mainVideoEl.duration || 6));
+          renderTimeline();
+          renderCanvasFrame();
+        };
+      } else {
+        const img = new Image();
+        img.onload = () => {
+          const clipObj = {
+            id: "c" + Date.now() + idx,
+            name: file.name.slice(0, 12),
+            dur: 4,
+            speed: 1,
+            filter: "f_none",
+            adjust: defaultAdjust(),
+            anim: "None",
+            beauty: 0,
+            mask: "None",
+            crop: 100,
+            bg: "#090d16",
+            mediaType: "image",
+            mediaUrl: url,
+            imgObj: img
+          };
+          if (idx === 0 && studio.clips.length === 1 && studio.clips[0].mediaType === "none") {
+            studio.clips[0] = clipObj;
+            studio.selectedClipId = clipObj.id;
+          } else {
+            studio.clips.push(clipObj);
+          }
+          renderTimeline();
+          renderCanvasFrame();
+        };
+        img.src = url;
+      }
+    });
+  }
+
+  document.getElementById("file-video-input").addEventListener("change", (e) => {
+    openEditorWorkspace("video");
+    handleMediaFiles(e.target.files);
+  });
+  document.getElementById("file-photo-input").addEventListener("change", (e) => {
+    openEditorWorkspace("photo");
+    handleMediaFiles(e.target.files);
+  });
+  document.getElementById("file-audio-input").addEventListener("change", (e) => {
+    const f = e.target.files[0];
+    if (f) {
+      saveSnapshot();
+      audioPlayerEl.src = URL.createObjectURL(f);
+      studio.audioLayers.push({ name: f.name.slice(0, 14) });
+      renderTimeline();
+      showToast(f.name);
+    }
+  });
+  document.getElementById("file-overlay-input").addEventListener("change", (e) => {
+    const f = e.target.files[0];
+    if (f) {
+      saveSnapshot();
+      const url = URL.createObjectURL(f);
+      const im = new Image();
+      im.onload = () => {
+        studio.overlayLayers.push({ name: f.name.slice(0, 14), imgObj: im });
+        renderTimeline();
+        renderCanvasFrame();
+      };
+      im.src = url;
+      showToast(f.name);
+    }
+  });
+
+  // Open & Exit Editor Workspace
+  function openEditorWorkspace(mode = "video", preset = {}) {
+    studio.mode = mode;
+    if (preset.filter) studio.clips[0].filter = preset.filter;
+    if (preset.ratio) studio.ratio = preset.ratio;
+    document.getElementById("view-editor").classList.remove("hidden");
+    renderDockTools();
+    renderTimeline();
+    renderCanvasFrame();
+  }
+
+  document.getElementById("btn-new-video").addEventListener("click", () => openEditorWorkspace("video"));
+  document.getElementById("btn-new-photo").addEventListener("click", () => openEditorWorkspace("photo"));
+  document.getElementById("btn-add-more-media").addEventListener("click", () => document.getElementById("file-video-input").click());
+
+  document.getElementById("btn-editor-exit").addEventListener("click", () => {
+    studio.playing = false;
+    mainVideoEl.pause();
+    audioPlayerEl.pause();
+    document.getElementById("view-editor").classList.add("hidden");
+    const drafts = SafeStorage.get("drafts", []);
+    drafts.unshift({
+      id: "d" + Date.now(),
+      title: studio.clips[0].name || "Heptop Edit",
+      type: studio.mode,
+      ratio: studio.ratio,
+      filter: studio.clips[0].filter
+    });
+    SafeStorage.set("drafts", drafts.slice(0, 12));
+    renderDrafts();
+    renderProfileFeeds();
+  });
+
+  // Quick Tools Tiles
+  document.querySelectorAll("[data-quick]").forEach((tile) => {
+    tile.addEventListener("click", () => {
+      const q = tile.dataset.quick;
+      if (q === "teleprompter") document.getElementById("modal-teleprompter").classList.remove("hidden");
+      else if (q === "cutout") { openEditorWorkspace("video"); openStudioTool("t_cutout"); }
+      else if (q === "retouch") { openEditorWorkspace("photo"); openStudioTool("t_beauty"); }
+      else if (q === "captions") { openEditorWorkspace("video"); openStudioTool("t_text"); }
+      else if (q === "audio_extract") { openEditorWorkspace("video"); openStudioTool("t_audio"); }
+      else openEditorWorkspace("video");
+    });
+  });
+
+  // Teleprompter
+  document.getElementById("btn-close-prompter").addEventListener("click", () => document.getElementById("modal-teleprompter").classList.add("hidden"));
+  let prompterInterval = null;
+  document.getElementById("btn-toggle-prompter-scroll").addEventListener("click", () => {
+    if (prompterInterval) { clearInterval(prompterInterval); prompterInterval = null; return; }
+    const area = document.getElementById("prompter-text");
+    prompterInterval = setInterval(() => { area.scrollTop += Number(document.getElementById("prompter-speed").value); }, 50);
+  });
+
+  document.getElementById("btn-toggle-toolbar-rows").addEventListener("click", () => {
+    document.getElementById("editor-bottom-dock").classList.toggle("double-row");
+  });
+
+  const RATIOS = ["16:9", "9:16", "1:1", "4:5"];
+  document.getElementById("btn-ratio-quick").addEventListener("click", (e) => {
+    const next = RATIOS[(RATIOS.indexOf(studio.ratio) + 1) % RATIOS.length];
+    studio.ratio = next;
+    e.target.textContent = next;
+    document.getElementById("canvas-stage-wrapper").style.aspectRatio = next.replace(":", " / ");
+    renderCanvasFrame();
+  });
+
+  // Studio Properties Modal
+  document.getElementById("btn-studio-props").addEventListener("click", () => document.getElementById("modal-props").classList.remove("hidden"));
+  document.getElementById("btn-close-props").addEventListener("click", () => document.getElementById("modal-props").classList.add("hidden"));
+  document.getElementById("rng-vfade-in").addEventListener("input", (e) => {
+    document.getElementById("val-vfade-in").textContent = Number(e.target.value).toFixed(1) + "s";
+  });
+  document.getElementById("rng-vfade-out").addEventListener("input", (e) => {
+    document.getElementById("val-vfade-out").textContent = Number(e.target.value).toFixed(1) + "s";
+  });
+  document.getElementById("rng-master-vol").addEventListener("input", (e) => {
+    const v = Number(e.target.value);
+    document.getElementById("val-master-vol").textContent = v + "%";
+    audioPlayerEl.volume = Math.min(1, v / 100);
+  });
+
+  // Zero-Watermark Export Pipeline (Merges Studio Canvas + Graffiti Canvas)
+  document.getElementById("btn-open-export").addEventListener("click", () => {
+    document.getElementById("export-config-view").classList.remove("hidden");
+    document.getElementById("export-progress-view").classList.add("hidden");
+    document.getElementById("export-done-view").classList.add("hidden");
+    document.getElementById("modal-export").classList.remove("hidden");
+  });
+  document.getElementById("btn-close-export").addEventListener("click", () => document.getElementById("modal-export").classList.add("hidden"));
+  document.querySelectorAll("#modal-export .seg-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      b.parentElement.querySelectorAll(".seg-btn").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+    });
+  });
+
+  document.getElementById("btn-start-render").addEventListener("click", () => {
+    document.getElementById("export-config-view").classList.add("hidden");
+    document.getElementById("export-progress-view").classList.remove("hidden");
+    let pct = 0;
+    const timer = setInterval(() => {
+      pct += 10;
+      document.getElementById("export-percent-text").textContent = pct + "%";
+      if (pct >= 100) {
+        clearInterval(timer);
+        document.getElementById("export-progress-view").classList.add("hidden");
+        document.getElementById("export-done-view").classList.remove("hidden");
+      }
+    }, 80);
+  });
+
+  document.querySelectorAll("[data-share]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const base = document.getElementById("studio-canvas");
+      const draw = document.getElementById("graffiti-canvas");
+      const out = document.createElement("canvas");
+      out.width = base.width;
+      out.height = base.height;
+      const oCtx = out.getContext("2d");
+      oCtx.drawImage(base, 0, 0);
+      oCtx.drawImage(draw, 0, 0);
+      const link = document.createElement("a");
+      link.download = `Heptop_${Date.now()}.png`;
+      link.href = out.toDataURL("image/png");
+      link.click();
+      showToast(t("saved"));
+    });
+  });
+
+  document.getElementById("btn-export-finish").addEventListener("click", () => document.getElementById("modal-export").classList.add("hidden"));
+
+  // Trash & Cloud Utility Modals
+  document.getElementById("btn-open-trash").addEventListener("click", () => {
+    document.getElementById("utility-modal-title").textContent = "Trash";
+    document.getElementById("utility-modal-body").innerHTML = `<p class="modal-sub">Empty</p>`;
+    document.getElementById("modal-utility").classList.remove("hidden");
+  });
+  document.getElementById("btn-open-cloud").addEventListener("click", () => {
+    document.getElementById("utility-modal-title").textContent = "Cloud";
+    document.getElementById("utility-modal-body").innerHTML = `<p class="modal-sub">Synced · Zero Watermark</p>`;
+    document.getElementById("modal-utility").classList.remove("hidden");
+  });
+  document.getElementById("btn-close-utility").addEventListener("click", () => document.getElementById("modal-utility").classList.add("hidden"));
+
+  // Initial Boot
+  applyTranslations();
+  renderTemplates();
+  renderDrafts();
+  renderProfileState();
+})();
+  </script>
+</body>
+</html>
